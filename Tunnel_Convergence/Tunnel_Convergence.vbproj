@@ -47,6 +47,9 @@
   <PropertyGroup>
     <OptionInfer>On</OptionInfer>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Tunnel Reporter.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
@@ -95,28 +98,28 @@
     <Compile Include="Fm_GeoMoS_Connection.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Fm_RingConfig.Designer.vb">
-      <DependentUpon>Fm_RingConfig.vb</DependentUpon>
+    <Compile Include="Fm_Points.Designer.vb">
+      <DependentUpon>Fm_Points.vb</DependentUpon>
     </Compile>
-    <Compile Include="Fm_RingConfig.vb">
+    <Compile Include="Fm_Points.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Fm_TunnelRing.Designer.vb">
-      <DependentUpon>Fm_TunnelRing.vb</DependentUpon>
+    <Compile Include="Fm_Tunnel.Designer.vb">
+      <DependentUpon>Fm_Tunnel.vb</DependentUpon>
     </Compile>
-    <Compile Include="Fm_TunnelRing.vb">
+    <Compile Include="Fm_Tunnel.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Fm_TunnelRings.Designer.vb">
-      <DependentUpon>Fm_TunnelRings.vb</DependentUpon>
+    <Compile Include="Fm_Rings.Designer.vb">
+      <DependentUpon>Fm_Rings.vb</DependentUpon>
     </Compile>
-    <Compile Include="Fm_TunnelRings.vb">
+    <Compile Include="Fm_Rings.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="F_Main.Designer.vb">
-      <DependentUpon>F_Main.vb</DependentUpon>
+    <Compile Include="Fm_Main.Designer.vb">
+      <DependentUpon>Fm_Main.vb</DependentUpon>
     </Compile>
-    <Compile Include="F_Main.vb">
+    <Compile Include="Fm_Main.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
@@ -147,17 +150,17 @@
     <EmbeddedResource Include="Fm_GeoMoS_Connection.resx">
       <DependentUpon>Fm_GeoMoS_Connection.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Fm_RingConfig.resx">
-      <DependentUpon>Fm_RingConfig.vb</DependentUpon>
+    <EmbeddedResource Include="Fm_Points.resx">
+      <DependentUpon>Fm_Points.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Fm_TunnelRing.resx">
-      <DependentUpon>Fm_TunnelRing.vb</DependentUpon>
+    <EmbeddedResource Include="Fm_Tunnel.resx">
+      <DependentUpon>Fm_Tunnel.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Fm_TunnelRings.resx">
-      <DependentUpon>Fm_TunnelRings.vb</DependentUpon>
+    <EmbeddedResource Include="Fm_Rings.resx">
+      <DependentUpon>Fm_Rings.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="F_Main.resx">
-      <DependentUpon>F_Main.vb</DependentUpon>
+    <EmbeddedResource Include="Fm_Main.resx">
+      <DependentUpon>Fm_Main.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
@@ -272,6 +275,8 @@
     <Content Include="Resources\CH_Positive.png" />
     <Content Include="Resources\ConvergenceArrays.png" />
     <Content Include="Resources\ConvergenceRings.png" />
+    <None Include="Resources\DirectionArrow.png" />
+    <Content Include="Tunnel Reporter.ico" />
     <None Include="Resources\Rings.png" />
     <None Include="Resources\Ring.png" />
     <None Include="Resources\Tunnel_Array.png" />

@@ -2,6 +2,7 @@
 Imports System.IO
 Imports System.Net
 Imports System.Text.RegularExpressions
+Imports System.Windows
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement
 
 Public Class Fm_GeoMoS_Connection
@@ -85,6 +86,8 @@ Public Class Fm_GeoMoS_Connection
             btn_Remove.Visible = True
             btn_Edit.Visible = True
             Fm_main.l_Project.Text = Config.ActiveProject
+            Config.Projects(Config.ActiveProject).LoadPrisms()
+
         End If
     End Sub
 
@@ -93,7 +96,7 @@ Public Class Fm_GeoMoS_Connection
         Config.ActiveProject = tb_Project.Text
 
         If Config.Projects.ContainsKey(Config.ActiveProject) Then
-            Config.UpdateProject(Config.ActiveProject, cbx_GeoMoS_Projects.SelectedItem(0), tb_IP.Text)
+            Config.UpdateProject(Config.ActiveProject, cbx_GeoMoS_Projects.SelectedItem, tb_IP.Text)
         Else
             Config.AddProject(Config.ActiveProject, "", "")
         End If
@@ -185,10 +188,10 @@ Public Class Fm_GeoMoS_Connection
         End If
 
         Dim GMMproj As String
-        If cbx_GeoMoS_Projects.SelectedItem(0) = Nothing Then
+        If cbx_GeoMoS_Projects.SelectedItem = Nothing Then
             GMMproj = cbx_GeoMoS_Projects.Text
         Else
-            GMMproj = cbx_GeoMoS_Projects.SelectedItem(0)
+            GMMproj = cbx_GeoMoS_Projects.SelectedItem
         End If
 
         If Config.Projects.ContainsKey(Config.ActiveProject) Then
@@ -201,13 +204,14 @@ Public Class Fm_GeoMoS_Connection
         cbx_Projects.Visible = True
         gb_connection.Enabled = False
 
+
         If cbx_Projects.Visible And btn_Add.Enabled And btn_Remove.Enabled Then
             For Each btn As Windows.Forms.Button In Fm_main.P_Title.Controls.OfType(Of Windows.Forms.Button)()
                 btn.Enabled = True
             Next
-            For Each btn As Windows.Forms.Button In Fm_main.P_Menu.Controls.OfType(Of Windows.Forms.Button)()
-                btn.Enabled = True
-            Next
+
+            ' Set button property
+            Fm_main.Btn_AddTunnel.Enabled = True
         End If
         Fm_main.Config = Config
 
@@ -449,9 +453,7 @@ Public Class Fm_GeoMoS_Connection
             For Each btn As Windows.Forms.Button In Fm_main.P_Title.Controls.OfType(Of Windows.Forms.Button)()
                 btn.Enabled = Not gb_connection.Enabled
             Next
-            For Each btn As Windows.Forms.Button In Fm_main.P_Menu.Controls.OfType(Of Windows.Forms.Button)()
-                btn.Enabled = Not gb_connection.Enabled
-            Next
+            Fm_main.Btn_AddTunnel.Enabled = Not gb_connection.Enabled
             Fm_main.Btn_Exit.Enabled = True
         End If
 
@@ -497,9 +499,14 @@ Public Class Fm_GeoMoS_Connection
 
             End Select
             cbx_GeoMoS_Projects.Text = Project.GeoMoS_Project
-            Fm_RingConfig.Close()
-            Fm_TunnelRings.Close()
-            Fm_TunnelRing.Close()
+
+            Fm_Points.Close()
+            Me.Refresh()
+
+            Fm_Rings.Close()
+            Me.Refresh()
+            Fm_Tunnel.Close()
+            Me.Refresh()
 
             'btn_Save.Enabled = True
         Catch ex As Exception

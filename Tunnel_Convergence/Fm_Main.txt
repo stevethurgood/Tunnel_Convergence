@@ -59,8 +59,7 @@ Public Class Fm_main
             Dim json As String = File.ReadAllText(SettingsJSON)
             Config = JsonConvert.DeserializeObject(Of TunnelConvergence_Settings)(json)
             Project = Config.Projects(Config.ActiveProject)
-            'AllPoints_Load()
-            'Project.PopulateRailLines()
+            Project.LoadPrisms()
             l_Project.Text = Config.ActiveProject
 
             'Initialise forms and load data
@@ -94,7 +93,7 @@ Public Class Fm_main
             '    .Show()
             'End With
             'p_Overlay.Controls.Clear()
-
+            btn_info_Click(sender, e)
 
         Catch ex As Exception
             CreateRecursiveFolders(AppPath)
@@ -105,7 +104,7 @@ Public Class Fm_main
             End If
             btn_Project_Click(sender, e)
             '  Finally
-            '      btn_info_Click(sender, e)
+
         End Try
 
 
@@ -121,13 +120,13 @@ Public Class Fm_main
         For Each btn As Button In P_Menu.Controls.OfType(Of Button)()
             btn.BackColor = Color.Transparent  ' Use the form's background color            
         Next
-        Btn_AddTunnel.BackColor = Color.LightSteelBlue
+        Btn_AddTunnel.BackColor = Color.MediumAquamarine
         Btn_Exit.BackColor = Color.Black
         Btn_Exit.Enabled = True
-        With Fm_TunnelRing
+        With Fm_Tunnel
             .TopLevel = False
             .BringToFront()
-            P_Main.Controls.Add(Fm_TunnelRing)
+            P_Main.Controls.Add(Fm_Tunnel)
             .Show()
         End With
     End Sub
@@ -139,13 +138,13 @@ Public Class Fm_main
             btn.BackColor = Color.Transparent  ' Use the form's background color            
             'btn.Enabled = False
         Next
-        Btn_Points.BackColor = Color.LightSteelBlue
+        Btn_Points.BackColor = Color.MediumAquamarine
         Btn_Exit.BackColor = Color.Black
         Btn_Exit.Enabled = True
-        With Fm_RingConfig
+        With Fm_Points
             .TopLevel = False
             .BringToFront()
-            P_Main.Controls.Add(Fm_RingConfig)
+            P_Main.Controls.Add(Fm_Points)
             .Show()
         End With
     End Sub
@@ -156,7 +155,7 @@ Public Class Fm_main
         For Each btn As Button In P_Menu.Controls.OfType(Of Button)()
             btn.BackColor = Color.Transparent  ' Use the form's background color            
         Next
-        Btn_Vectors.BackColor = Color.LightSteelBlue
+        Btn_Vectors.BackColor = Color.MediumAquamarine
         Btn_Exit.BackColor = Color.Black
         Btn_Exit.Enabled = True
         With Fm_Calcs
@@ -172,13 +171,13 @@ Public Class Fm_main
         For Each btn As Button In P_Menu.Controls.OfType(Of Button)()
             btn.BackColor = Color.Transparent  ' Use the form's background color            
         Next
-        Btn_Vectors.BackColor = Color.LightSteelBlue
+        Btn_Rings.BackColor = Color.MediumAquamarine
         Btn_Exit.BackColor = Color.Black
         Btn_Exit.Enabled = True
-        With Fm_TunnelRings
+        With Fm_Rings
             .TopLevel = False
             .BringToFront()
-            P_Main.Controls.Add(Fm_TunnelRings)
+            P_Main.Controls.Add(Fm_Rings)
             .Show()
         End With
     End Sub
@@ -188,7 +187,7 @@ Public Class Fm_main
         For Each btn As Button In P_Menu.Controls.OfType(Of Button)()
             btn.BackColor = Color.Transparent  ' Use the form's background color            
         Next
-        Btn_Export.BackColor = Color.LightSteelBlue
+        Btn_Export.BackColor = Color.MediumAquamarine
         Btn_Exit.BackColor = Color.Black
         Btn_Exit.Enabled = True
         With Fm_Export
@@ -265,5 +264,28 @@ Public Class Fm_main
 
     End Sub
 
+    Private Sub Btn_Rings_EnabledChanged(sender As Object, e As EventArgs) Handles Btn_Rings.EnabledChanged
+        Try
+            If btn_info.Enabled AndAlso Btn_AddTunnel.Enabled Then
+                Dim ThisProject = Config.Projects(Config.ActiveProject)
+                Btn_Rings.Enabled = (ThisProject.Tunnels.Count > 0)
+            End If
+        Catch ex As Exception
+            Btn_Rings.Enabled = False
+        End Try
+    End Sub
 
+    Private Sub Btn_Points_EnabledChanged(sender As Object, e As EventArgs) Handles Btn_Points.EnabledChanged
+
+        Try
+            If btn_info.Enabled AndAlso Btn_AddTunnel.Enabled AndAlso Btn_Rings.Enabled Then
+                Dim ThisProject = Config.Projects(Config.ActiveProject)
+                Dim ThisTunnel = ThisProject.Tunnels(ThisProject.Tunnels.Count - 1)
+
+                Btn_Points.Enabled = (ThisTunnel.Rings.Count > 0)
+            End If
+        Catch ex As Exception
+            Btn_Points.Enabled = False
+        End Try
+    End Sub
 End Class

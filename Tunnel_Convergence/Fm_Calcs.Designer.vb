@@ -23,45 +23,38 @@ Partial Class Fm_Calcs
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Label14 = New System.Windows.Forms.Label()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
+        Me.RB_Computed = New System.Windows.Forms.RadioButton()
+        Me.RB_Defined = New System.Windows.Forms.RadioButton()
         Me.NUD_East = New System.Windows.Forms.NumericUpDown()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
+        Me.NUD_North = New System.Windows.Forms.NumericUpDown()
         Me.Label6 = New System.Windows.Forms.Label()
-        Me.NumericUpDown2 = New System.Windows.Forms.NumericUpDown()
+        Me.NUD_Height = New System.Windows.Forms.NumericUpDown()
         Me.Label7 = New System.Windows.Forms.Label()
-        Me.NumericUpDown3 = New System.Windows.Forms.NumericUpDown()
+        Me.NUD_Radius = New System.Windows.Forms.NumericUpDown()
         Me.Label8 = New System.Windows.Forms.Label()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.Label12 = New System.Windows.Forms.Label()
+        Me.GB_Coordinate = New System.Windows.Forms.GroupBox()
+        Me.GB_StdDev = New System.Windows.Forms.GroupBox()
+        Me.TB_Radius = New System.Windows.Forms.TextBox()
         Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.Label16 = New System.Windows.Forms.Label()
         Me.Label18 = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.Label21 = New System.Windows.Forms.Label()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.TextBox4 = New System.Windows.Forms.TextBox()
         Me.Label9 = New System.Windows.Forms.Label()
-        Me.cbx_Name = New System.Windows.Forms.ComboBox()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
+        Me.cbx_TunnelName = New System.Windows.Forms.ComboBox()
+        Me.cbx_RingName = New System.Windows.Forms.ComboBox()
         Me.Label10 = New System.Windows.Forms.Label()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.Label12 = New System.Windows.Forms.Label()
+        Me.TB_CentreName = New System.Windows.Forms.TextBox()
         CType(Me.NUD_East, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.NumericUpDown1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.NumericUpDown2, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.NumericUpDown3, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox1.SuspendLayout()
-        Me.GroupBox2.SuspendLayout()
+        CType(Me.NUD_North, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.NUD_Height, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.NUD_Radius, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.GB_Coordinate.SuspendLayout()
+        Me.GB_StdDev.SuspendLayout()
         Me.SuspendLayout()
         '
         'Label14
@@ -74,27 +67,27 @@ Partial Class Fm_Calcs
         Me.Label14.TabIndex = 66
         Me.Label14.Text = "Add tunnels to define calculation groups"
         '
-        'RadioButton1
+        'RB_Computed
         '
-        Me.RadioButton1.AutoSize = True
-        Me.RadioButton1.Location = New System.Drawing.Point(128, 170)
-        Me.RadioButton1.Name = "RadioButton1"
-        Me.RadioButton1.Size = New System.Drawing.Size(324, 23)
-        Me.RadioButton1.TabIndex = 67
-        Me.RadioButton1.TabStop = True
-        Me.RadioButton1.Text = "Computed position (best fit centre from array)"
-        Me.RadioButton1.UseVisualStyleBackColor = True
+        Me.RB_Computed.AutoSize = True
+        Me.RB_Computed.Location = New System.Drawing.Point(128, 170)
+        Me.RB_Computed.Name = "RB_Computed"
+        Me.RB_Computed.Size = New System.Drawing.Size(324, 23)
+        Me.RB_Computed.TabIndex = 67
+        Me.RB_Computed.TabStop = True
+        Me.RB_Computed.Text = "Computed position (best fit centre from array)"
+        Me.RB_Computed.UseVisualStyleBackColor = True
         '
-        'RadioButton2
+        'RB_Defined
         '
-        Me.RadioButton2.AutoSize = True
-        Me.RadioButton2.Location = New System.Drawing.Point(128, 208)
-        Me.RadioButton2.Name = "RadioButton2"
-        Me.RadioButton2.Size = New System.Drawing.Size(133, 23)
-        Me.RadioButton2.TabIndex = 67
-        Me.RadioButton2.TabStop = True
-        Me.RadioButton2.Text = "Defined position"
-        Me.RadioButton2.UseVisualStyleBackColor = True
+        Me.RB_Defined.AutoSize = True
+        Me.RB_Defined.Location = New System.Drawing.Point(128, 208)
+        Me.RB_Defined.Name = "RB_Defined"
+        Me.RB_Defined.Size = New System.Drawing.Size(133, 23)
+        Me.RB_Defined.TabIndex = 67
+        Me.RB_Defined.TabStop = True
+        Me.RB_Defined.Text = "Defined position"
+        Me.RB_Defined.UseVisualStyleBackColor = True
         '
         'NUD_East
         '
@@ -153,17 +146,17 @@ Partial Class Fm_Calcs
         Me.Label5.TabIndex = 69
         Me.Label5.Text = "Radius"
         '
-        'NumericUpDown1
+        'NUD_North
         '
-        Me.NumericUpDown1.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.NumericUpDown1.DecimalPlaces = 3
-        Me.NumericUpDown1.Location = New System.Drawing.Point(107, 89)
-        Me.NumericUpDown1.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
-        Me.NumericUpDown1.Minimum = New Decimal(New Integer() {100000000, 0, 0, -2147483648})
-        Me.NumericUpDown1.Name = "NumericUpDown1"
-        Me.NumericUpDown1.Size = New System.Drawing.Size(120, 23)
-        Me.NumericUpDown1.TabIndex = 68
-        Me.NumericUpDown1.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.NUD_North.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.NUD_North.DecimalPlaces = 3
+        Me.NUD_North.Location = New System.Drawing.Point(107, 89)
+        Me.NUD_North.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
+        Me.NUD_North.Minimum = New Decimal(New Integer() {100000000, 0, 0, -2147483648})
+        Me.NUD_North.Name = "NUD_North"
+        Me.NUD_North.Size = New System.Drawing.Size(120, 23)
+        Me.NUD_North.TabIndex = 68
+        Me.NUD_North.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label6
         '
@@ -174,17 +167,17 @@ Partial Class Fm_Calcs
         Me.Label6.TabIndex = 69
         Me.Label6.Text = "m"
         '
-        'NumericUpDown2
+        'NUD_Height
         '
-        Me.NumericUpDown2.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.NumericUpDown2.DecimalPlaces = 3
-        Me.NumericUpDown2.Location = New System.Drawing.Point(107, 139)
-        Me.NumericUpDown2.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
-        Me.NumericUpDown2.Minimum = New Decimal(New Integer() {100000000, 0, 0, -2147483648})
-        Me.NumericUpDown2.Name = "NumericUpDown2"
-        Me.NumericUpDown2.Size = New System.Drawing.Size(120, 23)
-        Me.NumericUpDown2.TabIndex = 68
-        Me.NumericUpDown2.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.NUD_Height.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.NUD_Height.DecimalPlaces = 3
+        Me.NUD_Height.Location = New System.Drawing.Point(107, 139)
+        Me.NUD_Height.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
+        Me.NUD_Height.Minimum = New Decimal(New Integer() {100000000, 0, 0, -2147483648})
+        Me.NUD_Height.Name = "NUD_Height"
+        Me.NUD_Height.Size = New System.Drawing.Size(120, 23)
+        Me.NUD_Height.TabIndex = 68
+        Me.NUD_Height.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label7
         '
@@ -195,17 +188,17 @@ Partial Class Fm_Calcs
         Me.Label7.TabIndex = 69
         Me.Label7.Text = "m"
         '
-        'NumericUpDown3
+        'NUD_Radius
         '
-        Me.NumericUpDown3.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.NumericUpDown3.DecimalPlaces = 3
-        Me.NumericUpDown3.Location = New System.Drawing.Point(107, 189)
-        Me.NumericUpDown3.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
-        Me.NumericUpDown3.Minimum = New Decimal(New Integer() {100000000, 0, 0, -2147483648})
-        Me.NumericUpDown3.Name = "NumericUpDown3"
-        Me.NumericUpDown3.Size = New System.Drawing.Size(120, 23)
-        Me.NumericUpDown3.TabIndex = 68
-        Me.NumericUpDown3.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.NUD_Radius.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.NUD_Radius.DecimalPlaces = 3
+        Me.NUD_Radius.Location = New System.Drawing.Point(107, 189)
+        Me.NUD_Radius.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
+        Me.NUD_Radius.Minimum = New Decimal(New Integer() {100000000, 0, 0, -2147483648})
+        Me.NUD_Radius.Name = "NUD_Radius"
+        Me.NUD_Radius.Size = New System.Drawing.Size(120, 23)
+        Me.NUD_Radius.TabIndex = 68
+        Me.NUD_Radius.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label8
         '
@@ -216,159 +209,67 @@ Partial Class Fm_Calcs
         Me.Label8.TabIndex = 69
         Me.Label8.Text = "m"
         '
-        'GroupBox1
+        'GB_Coordinate
         '
-        Me.GroupBox1.Controls.Add(Me.Label2)
-        Me.GroupBox1.Controls.Add(Me.Label5)
-        Me.GroupBox1.Controls.Add(Me.NUD_East)
-        Me.GroupBox1.Controls.Add(Me.Label4)
-        Me.GroupBox1.Controls.Add(Me.NumericUpDown1)
-        Me.GroupBox1.Controls.Add(Me.Label3)
-        Me.GroupBox1.Controls.Add(Me.NumericUpDown2)
-        Me.GroupBox1.Controls.Add(Me.NumericUpDown3)
-        Me.GroupBox1.Controls.Add(Me.Label8)
-        Me.GroupBox1.Controls.Add(Me.Label1)
-        Me.GroupBox1.Controls.Add(Me.Label7)
-        Me.GroupBox1.Controls.Add(Me.Label6)
-        Me.GroupBox1.Location = New System.Drawing.Point(32, 248)
-        Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(265, 232)
-        Me.GroupBox1.TabIndex = 70
-        Me.GroupBox1.TabStop = False
-        Me.GroupBox1.Text = "Coordinate"
+        Me.GB_Coordinate.Controls.Add(Me.Label2)
+        Me.GB_Coordinate.Controls.Add(Me.Label5)
+        Me.GB_Coordinate.Controls.Add(Me.NUD_East)
+        Me.GB_Coordinate.Controls.Add(Me.Label4)
+        Me.GB_Coordinate.Controls.Add(Me.NUD_North)
+        Me.GB_Coordinate.Controls.Add(Me.Label3)
+        Me.GB_Coordinate.Controls.Add(Me.NUD_Height)
+        Me.GB_Coordinate.Controls.Add(Me.NUD_Radius)
+        Me.GB_Coordinate.Controls.Add(Me.Label8)
+        Me.GB_Coordinate.Controls.Add(Me.Label1)
+        Me.GB_Coordinate.Controls.Add(Me.Label7)
+        Me.GB_Coordinate.Controls.Add(Me.Label6)
+        Me.GB_Coordinate.Location = New System.Drawing.Point(32, 248)
+        Me.GB_Coordinate.Name = "GB_Coordinate"
+        Me.GB_Coordinate.Size = New System.Drawing.Size(265, 232)
+        Me.GB_Coordinate.TabIndex = 70
+        Me.GB_Coordinate.TabStop = False
+        Me.GB_Coordinate.Text = "Coordinate"
         '
-        'GroupBox2
+        'GB_StdDev
         '
-        Me.GroupBox2.Controls.Add(Me.TextBox4)
-        Me.GroupBox2.Controls.Add(Me.TextBox3)
-        Me.GroupBox2.Controls.Add(Me.TextBox2)
-        Me.GroupBox2.Controls.Add(Me.TextBox1)
-        Me.GroupBox2.Controls.Add(Me.Label12)
-        Me.GroupBox2.Controls.Add(Me.Label13)
-        Me.GroupBox2.Controls.Add(Me.Label15)
-        Me.GroupBox2.Controls.Add(Me.Label16)
-        Me.GroupBox2.Controls.Add(Me.Label18)
-        Me.GroupBox2.Controls.Add(Me.Label19)
-        Me.GroupBox2.Controls.Add(Me.Label20)
-        Me.GroupBox2.Controls.Add(Me.Label21)
-        Me.GroupBox2.Location = New System.Drawing.Point(329, 248)
-        Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(227, 232)
-        Me.GroupBox2.TabIndex = 70
-        Me.GroupBox2.TabStop = False
-        Me.GroupBox2.Text = "Standard Deviation"
+        Me.GB_StdDev.Controls.Add(Me.TB_Radius)
+        Me.GB_StdDev.Controls.Add(Me.Label13)
+        Me.GB_StdDev.Controls.Add(Me.Label18)
+        Me.GB_StdDev.Location = New System.Drawing.Point(329, 248)
+        Me.GB_StdDev.Name = "GB_StdDev"
+        Me.GB_StdDev.Size = New System.Drawing.Size(227, 82)
+        Me.GB_StdDev.TabIndex = 70
+        Me.GB_StdDev.TabStop = False
+        Me.GB_StdDev.Text = "Standard Deviation"
         '
-        'Label12
+        'TB_Radius
         '
-        Me.Label12.AutoSize = True
-        Me.Label12.Location = New System.Drawing.Point(35, 38)
-        Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(57, 19)
-        Me.Label12.TabIndex = 69
-        Me.Label12.Text = "Easting"
+        Me.TB_Radius.BackColor = System.Drawing.SystemColors.Window
+        Me.TB_Radius.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.TB_Radius.Enabled = False
+        Me.TB_Radius.Location = New System.Drawing.Point(100, 37)
+        Me.TB_Radius.Name = "TB_Radius"
+        Me.TB_Radius.ReadOnly = True
+        Me.TB_Radius.Size = New System.Drawing.Size(74, 20)
+        Me.TB_Radius.TabIndex = 70
         '
         'Label13
         '
         Me.Label13.AutoSize = True
-        Me.Label13.Location = New System.Drawing.Point(35, 193)
+        Me.Label13.Location = New System.Drawing.Point(24, 38)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(53, 19)
         Me.Label13.TabIndex = 69
         Me.Label13.Text = "Radius"
         '
-        'Label15
-        '
-        Me.Label15.AutoSize = True
-        Me.Label15.Location = New System.Drawing.Point(35, 140)
-        Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(52, 19)
-        Me.Label15.TabIndex = 69
-        Me.Label15.Text = "Height"
-        '
-        'Label16
-        '
-        Me.Label16.AutoSize = True
-        Me.Label16.Location = New System.Drawing.Point(35, 89)
-        Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(65, 19)
-        Me.Label16.TabIndex = 69
-        Me.Label16.Text = "Northing"
-        '
         'Label18
         '
         Me.Label18.AutoSize = True
-        Me.Label18.Location = New System.Drawing.Point(191, 191)
+        Me.Label18.Location = New System.Drawing.Point(180, 36)
         Me.Label18.Name = "Label18"
         Me.Label18.Size = New System.Drawing.Size(21, 19)
         Me.Label18.TabIndex = 69
         Me.Label18.Text = "m"
-        '
-        'Label19
-        '
-        Me.Label19.AutoSize = True
-        Me.Label19.Location = New System.Drawing.Point(191, 41)
-        Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(21, 19)
-        Me.Label19.TabIndex = 69
-        Me.Label19.Text = "m"
-        '
-        'Label20
-        '
-        Me.Label20.AutoSize = True
-        Me.Label20.Location = New System.Drawing.Point(191, 141)
-        Me.Label20.Name = "Label20"
-        Me.Label20.Size = New System.Drawing.Size(21, 19)
-        Me.Label20.TabIndex = 69
-        Me.Label20.Text = "m"
-        '
-        'Label21
-        '
-        Me.Label21.AutoSize = True
-        Me.Label21.Location = New System.Drawing.Point(191, 91)
-        Me.Label21.Name = "Label21"
-        Me.Label21.Size = New System.Drawing.Size(21, 19)
-        Me.Label21.TabIndex = 69
-        Me.Label21.Text = "m"
-        '
-        'TextBox1
-        '
-        Me.TextBox1.BackColor = System.Drawing.SystemColors.Window
-        Me.TextBox1.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox1.Location = New System.Drawing.Point(111, 41)
-        Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.ReadOnly = True
-        Me.TextBox1.Size = New System.Drawing.Size(74, 20)
-        Me.TextBox1.TabIndex = 70
-        '
-        'TextBox2
-        '
-        Me.TextBox2.BackColor = System.Drawing.SystemColors.Window
-        Me.TextBox2.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox2.Location = New System.Drawing.Point(111, 192)
-        Me.TextBox2.Name = "TextBox2"
-        Me.TextBox2.ReadOnly = True
-        Me.TextBox2.Size = New System.Drawing.Size(74, 20)
-        Me.TextBox2.TabIndex = 70
-        '
-        'TextBox3
-        '
-        Me.TextBox3.BackColor = System.Drawing.SystemColors.Window
-        Me.TextBox3.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox3.Location = New System.Drawing.Point(111, 142)
-        Me.TextBox3.Name = "TextBox3"
-        Me.TextBox3.ReadOnly = True
-        Me.TextBox3.Size = New System.Drawing.Size(74, 20)
-        Me.TextBox3.TabIndex = 70
-        '
-        'TextBox4
-        '
-        Me.TextBox4.BackColor = System.Drawing.SystemColors.Window
-        Me.TextBox4.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.TextBox4.Location = New System.Drawing.Point(111, 91)
-        Me.TextBox4.Name = "TextBox4"
-        Me.TextBox4.ReadOnly = True
-        Me.TextBox4.Size = New System.Drawing.Size(74, 20)
-        Me.TextBox4.TabIndex = 70
         '
         'Label9
         '
@@ -380,29 +281,29 @@ Partial Class Fm_Calcs
         Me.Label9.TabIndex = 73
         Me.Label9.Text = "Tunnel Name"
         '
-        'cbx_Name
+        'cbx_TunnelName
         '
-        Me.cbx_Name.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cbx_Name.Enabled = False
-        Me.cbx_Name.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.cbx_Name.Font = New System.Drawing.Font("Calibri", 12.0!)
-        Me.cbx_Name.FormattingEnabled = True
-        Me.cbx_Name.Location = New System.Drawing.Point(234, 84)
-        Me.cbx_Name.Name = "cbx_Name"
-        Me.cbx_Name.Size = New System.Drawing.Size(255, 27)
-        Me.cbx_Name.TabIndex = 74
+        Me.cbx_TunnelName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cbx_TunnelName.Enabled = False
+        Me.cbx_TunnelName.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.cbx_TunnelName.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.cbx_TunnelName.FormattingEnabled = True
+        Me.cbx_TunnelName.Location = New System.Drawing.Point(234, 84)
+        Me.cbx_TunnelName.Name = "cbx_TunnelName"
+        Me.cbx_TunnelName.Size = New System.Drawing.Size(255, 27)
+        Me.cbx_TunnelName.TabIndex = 74
         '
-        'ComboBox1
+        'cbx_RingName
         '
-        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.ComboBox1.Enabled = False
-        Me.ComboBox1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.ComboBox1.Font = New System.Drawing.Font("Calibri", 12.0!)
-        Me.ComboBox1.FormattingEnabled = True
-        Me.ComboBox1.Location = New System.Drawing.Point(234, 125)
-        Me.ComboBox1.Name = "ComboBox1"
-        Me.ComboBox1.Size = New System.Drawing.Size(255, 27)
-        Me.ComboBox1.TabIndex = 74
+        Me.cbx_RingName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cbx_RingName.Enabled = False
+        Me.cbx_RingName.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.cbx_RingName.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.cbx_RingName.FormattingEnabled = True
+        Me.cbx_RingName.Location = New System.Drawing.Point(234, 125)
+        Me.cbx_RingName.Name = "cbx_RingName"
+        Me.cbx_RingName.Size = New System.Drawing.Size(255, 27)
+        Me.cbx_RingName.TabIndex = 74
         '
         'Label10
         '
@@ -414,81 +315,97 @@ Partial Class Fm_Calcs
         Me.Label10.TabIndex = 73
         Me.Label10.Text = "Ring Name"
         '
-        'CheckBox1
+        'Label11
         '
-        Me.CheckBox1.AutoSize = True
-        Me.CheckBox1.Location = New System.Drawing.Point(128, 495)
-        Me.CheckBox1.Name = "CheckBox1"
-        Me.CheckBox1.Size = New System.Drawing.Size(278, 23)
-        Me.CheckBox1.TabIndex = 75
-        Me.CheckBox1.Text = "Create centrepoint in GeoMoS Monitor"
-        Me.CheckBox1.UseVisualStyleBackColor = True
+        Me.Label11.AutoSize = True
+        Me.Label11.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Label11.Font = New System.Drawing.Font("Calibri", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Label11.Location = New System.Drawing.Point(329, 346)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(47, 19)
+        Me.Label11.TabIndex = 77
+        Me.Label11.Text = "Note:"
+        '
+        'Label12
+        '
+        Me.Label12.AutoSize = True
+        Me.Label12.Location = New System.Drawing.Point(333, 369)
+        Me.Label12.Name = "Label12"
+        Me.Label12.Size = New System.Drawing.Size(231, 57)
+        Me.Label12.TabIndex = 78
+        Me.Label12.Text = "This will update/create a point in" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "GeoMoS Monitor project when the" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "virtual sens" &
+    "ors are created" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10)
+        '
+        'TB_CentreName
+        '
+        Me.TB_CentreName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.TB_CentreName.Location = New System.Drawing.Point(329, 453)
+        Me.TB_CentreName.Name = "TB_CentreName"
+        Me.TB_CentreName.ReadOnly = True
+        Me.TB_CentreName.Size = New System.Drawing.Size(227, 27)
+        Me.TB_CentreName.TabIndex = 76
         '
         'Fm_Calcs
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 19.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(600, 550)
-        Me.Controls.Add(Me.CheckBox1)
+        Me.Controls.Add(Me.Label12)
+        Me.Controls.Add(Me.Label11)
+        Me.Controls.Add(Me.TB_CentreName)
         Me.Controls.Add(Me.Label10)
         Me.Controls.Add(Me.Label9)
-        Me.Controls.Add(Me.ComboBox1)
-        Me.Controls.Add(Me.cbx_Name)
-        Me.Controls.Add(Me.GroupBox2)
-        Me.Controls.Add(Me.GroupBox1)
-        Me.Controls.Add(Me.RadioButton2)
-        Me.Controls.Add(Me.RadioButton1)
+        Me.Controls.Add(Me.cbx_RingName)
+        Me.Controls.Add(Me.cbx_TunnelName)
+        Me.Controls.Add(Me.GB_StdDev)
+        Me.Controls.Add(Me.GB_Coordinate)
+        Me.Controls.Add(Me.RB_Defined)
+        Me.Controls.Add(Me.RB_Computed)
         Me.Controls.Add(Me.Label14)
         Me.Font = New System.Drawing.Font("Calibri", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
-        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "Fm_Calcs"
         Me.Text = "Fm_Calcs"
         CType(Me.NUD_East, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.NumericUpDown1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.NumericUpDown2, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.NumericUpDown3, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout()
-        Me.GroupBox2.ResumeLayout(False)
-        Me.GroupBox2.PerformLayout()
+        CType(Me.NUD_North, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.NUD_Height, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.NUD_Radius, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.GB_Coordinate.ResumeLayout(False)
+        Me.GB_Coordinate.PerformLayout()
+        Me.GB_StdDev.ResumeLayout(False)
+        Me.GB_StdDev.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
     End Sub
 
     Friend WithEvents Label14 As Label
-    Friend WithEvents RadioButton1 As RadioButton
-    Friend WithEvents RadioButton2 As RadioButton
+    Friend WithEvents RB_Computed As RadioButton
+    Friend WithEvents RB_Defined As RadioButton
     Friend WithEvents NUD_East As NumericUpDown
     Friend WithEvents Label1 As Label
     Friend WithEvents Label2 As Label
     Friend WithEvents Label3 As Label
     Friend WithEvents Label4 As Label
     Friend WithEvents Label5 As Label
-    Friend WithEvents NumericUpDown1 As NumericUpDown
+    Friend WithEvents NUD_North As NumericUpDown
     Friend WithEvents Label6 As Label
-    Friend WithEvents NumericUpDown2 As NumericUpDown
+    Friend WithEvents NUD_Height As NumericUpDown
     Friend WithEvents Label7 As Label
-    Friend WithEvents NumericUpDown3 As NumericUpDown
+    Friend WithEvents NUD_Radius As NumericUpDown
     Friend WithEvents Label8 As Label
-    Friend WithEvents GroupBox1 As GroupBox
-    Friend WithEvents GroupBox2 As GroupBox
-    Friend WithEvents Label12 As Label
+    Friend WithEvents GB_Coordinate As GroupBox
     Friend WithEvents Label13 As Label
-    Friend WithEvents Label15 As Label
-    Friend WithEvents Label16 As Label
     Friend WithEvents Label18 As Label
-    Friend WithEvents Label19 As Label
-    Friend WithEvents Label20 As Label
-    Friend WithEvents Label21 As Label
-    Friend WithEvents TextBox1 As TextBox
-    Friend WithEvents TextBox4 As TextBox
-    Friend WithEvents TextBox3 As TextBox
-    Friend WithEvents TextBox2 As TextBox
+    Friend WithEvents TB_Radius As TextBox
     Friend WithEvents Label9 As Label
-    Friend WithEvents cbx_Name As ComboBox
-    Friend WithEvents ComboBox1 As ComboBox
+    Friend WithEvents cbx_TunnelName As ComboBox
+    Friend WithEvents cbx_RingName As ComboBox
     Friend WithEvents Label10 As Label
-    Friend WithEvents CheckBox1 As CheckBox
+    Friend WithEvents GB_StdDev As GroupBox
+    Friend WithEvents Label11 As Label
+    Friend WithEvents Label12 As Label
+    Friend WithEvents TB_CentreName As TextBox
 End Class

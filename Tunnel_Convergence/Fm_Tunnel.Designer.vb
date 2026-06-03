@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class Fm_TunnelRing
+Partial Class Fm_Tunnel
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -23,19 +23,22 @@ Partial Class Fm_TunnelRing
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.rb_Negative = New System.Windows.Forms.RadioButton()
-        Me.rb_positive = New System.Windows.Forms.RadioButton()
-        Me.nud_CHstart = New System.Windows.Forms.NumericUpDown()
+        Me.rb_Positive = New System.Windows.Forms.RadioButton()
+        Me.nud_TunnelCHstart = New System.Windows.Forms.NumericUpDown()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.cbx_Name = New System.Windows.Forms.ComboBox()
+        Me.cbx_Tunnel = New System.Windows.Forms.ComboBox()
         Me.Label14 = New System.Windows.Forms.Label()
-        Me.tb_NewName = New System.Windows.Forms.TextBox()
-        Me.PB_Chainage = New System.Windows.Forms.PictureBox()
+        Me.tb_NewTunnel = New System.Windows.Forms.TextBox()
+        Me.L_OuterCH = New System.Windows.Forms.Label()
+        Me.PB_arrow = New System.Windows.Forms.PictureBox()
         Me.btn_Remove = New System.Windows.Forms.Button()
         Me.btn_Add = New System.Windows.Forms.Button()
-        Me.L_OuterCH = New System.Windows.Forms.Label()
+        Me.PB_Chainage = New System.Windows.Forms.PictureBox()
         Me.L_InnerCH = New System.Windows.Forms.Label()
-        CType(Me.nud_CHstart, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.Label3 = New System.Windows.Forms.Label()
+        CType(Me.nud_TunnelCHstart, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PB_arrow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PB_Chainage, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -51,30 +54,30 @@ Partial Class Fm_TunnelRing
         Me.rb_Negative.Text = "Negative (decreasing)"
         Me.rb_Negative.UseVisualStyleBackColor = True
         '
-        'rb_positive
+        'rb_Positive
         '
-        Me.rb_positive.AutoSize = True
-        Me.rb_positive.Enabled = False
-        Me.rb_positive.Location = New System.Drawing.Point(54, 215)
-        Me.rb_positive.Name = "rb_positive"
-        Me.rb_positive.Size = New System.Drawing.Size(155, 23)
-        Me.rb_positive.TabIndex = 75
-        Me.rb_positive.TabStop = True
-        Me.rb_positive.Text = "Positve (increasing)"
-        Me.rb_positive.UseVisualStyleBackColor = True
+        Me.rb_Positive.AutoSize = True
+        Me.rb_Positive.Enabled = False
+        Me.rb_Positive.Location = New System.Drawing.Point(54, 215)
+        Me.rb_Positive.Name = "rb_Positive"
+        Me.rb_Positive.Size = New System.Drawing.Size(155, 23)
+        Me.rb_Positive.TabIndex = 75
+        Me.rb_Positive.TabStop = True
+        Me.rb_Positive.Text = "Positve (increasing)"
+        Me.rb_Positive.UseVisualStyleBackColor = True
         '
-        'nud_CHstart
+        'nud_TunnelCHstart
         '
-        Me.nud_CHstart.DecimalPlaces = 3
-        Me.nud_CHstart.Enabled = False
-        Me.nud_CHstart.Location = New System.Drawing.Point(160, 151)
-        Me.nud_CHstart.Maximum = New Decimal(New Integer() {10000000, 0, 0, 0})
-        Me.nud_CHstart.Name = "nud_CHstart"
-        Me.nud_CHstart.Size = New System.Drawing.Size(120, 27)
-        Me.nud_CHstart.TabIndex = 73
-        Me.nud_CHstart.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
-        Me.nud_CHstart.UpDownAlign = System.Windows.Forms.LeftRightAlignment.Left
-        Me.nud_CHstart.Value = New Decimal(New Integer() {1000, 0, 0, 0})
+        Me.nud_TunnelCHstart.DecimalPlaces = 3
+        Me.nud_TunnelCHstart.Enabled = False
+        Me.nud_TunnelCHstart.Location = New System.Drawing.Point(160, 151)
+        Me.nud_TunnelCHstart.Maximum = New Decimal(New Integer() {10000000, 0, 0, 0})
+        Me.nud_TunnelCHstart.Name = "nud_TunnelCHstart"
+        Me.nud_TunnelCHstart.Size = New System.Drawing.Size(120, 27)
+        Me.nud_TunnelCHstart.TabIndex = 73
+        Me.nud_TunnelCHstart.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.nud_TunnelCHstart.UpDownAlign = System.Windows.Forms.LeftRightAlignment.Left
+        Me.nud_TunnelCHstart.Value = New Decimal(New Integer() {1000, 0, 0, 0})
         '
         'Label2
         '
@@ -96,17 +99,17 @@ Partial Class Fm_TunnelRing
         Me.Label1.TabIndex = 69
         Me.Label1.Text = "Tunnel Name"
         '
-        'cbx_Name
+        'cbx_Tunnel
         '
-        Me.cbx_Name.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cbx_Name.Enabled = False
-        Me.cbx_Name.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.cbx_Name.Font = New System.Drawing.Font("Calibri", 12.0!)
-        Me.cbx_Name.FormattingEnabled = True
-        Me.cbx_Name.Location = New System.Drawing.Point(160, 94)
-        Me.cbx_Name.Name = "cbx_Name"
-        Me.cbx_Name.Size = New System.Drawing.Size(255, 27)
-        Me.cbx_Name.TabIndex = 72
+        Me.cbx_Tunnel.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cbx_Tunnel.Enabled = False
+        Me.cbx_Tunnel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.cbx_Tunnel.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.cbx_Tunnel.FormattingEnabled = True
+        Me.cbx_Tunnel.Location = New System.Drawing.Point(160, 94)
+        Me.cbx_Tunnel.Name = "cbx_Tunnel"
+        Me.cbx_Tunnel.Size = New System.Drawing.Size(255, 27)
+        Me.cbx_Tunnel.TabIndex = 72
         '
         'Label14
         '
@@ -118,24 +121,36 @@ Partial Class Fm_TunnelRing
         Me.Label14.TabIndex = 65
         Me.Label14.Text = "Add tunnels to define calculation groups"
         '
-        'tb_NewName
+        'tb_NewTunnel
         '
-        Me.tb_NewName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.tb_NewName.Location = New System.Drawing.Point(160, 60)
-        Me.tb_NewName.Name = "tb_NewName"
-        Me.tb_NewName.Size = New System.Drawing.Size(255, 27)
-        Me.tb_NewName.TabIndex = 79
-        Me.tb_NewName.Visible = False
+        Me.tb_NewTunnel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.tb_NewTunnel.Location = New System.Drawing.Point(160, 60)
+        Me.tb_NewTunnel.Name = "tb_NewTunnel"
+        Me.tb_NewTunnel.Size = New System.Drawing.Size(255, 27)
+        Me.tb_NewTunnel.TabIndex = 79
+        Me.tb_NewTunnel.Visible = False
         '
-        'PB_Chainage
+        'L_OuterCH
         '
-        Me.PB_Chainage.Image = Global.Tunnel_Convergence.My.Resources.Resources.CH_Negative
-        Me.PB_Chainage.Location = New System.Drawing.Point(130, 215)
-        Me.PB_Chainage.Name = "PB_Chainage"
-        Me.PB_Chainage.Size = New System.Drawing.Size(295, 283)
-        Me.PB_Chainage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
-        Me.PB_Chainage.TabIndex = 78
-        Me.PB_Chainage.TabStop = False
+        Me.L_OuterCH.Font = New System.Drawing.Font("Calibri", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.L_OuterCH.ForeColor = System.Drawing.Color.Green
+        Me.L_OuterCH.Location = New System.Drawing.Point(377, 465)
+        Me.L_OuterCH.Name = "L_OuterCH"
+        Me.L_OuterCH.Size = New System.Drawing.Size(196, 19)
+        Me.L_OuterCH.TabIndex = 80
+        Me.L_OuterCH.Text = "Outer"
+        Me.L_OuterCH.Visible = False
+        '
+        'PB_arrow
+        '
+        Me.PB_arrow.Image = Global.Tunnel_Convergence.My.Resources.Resources.DirectionArrow
+        Me.PB_arrow.Location = New System.Drawing.Point(435, 307)
+        Me.PB_arrow.Name = "PB_arrow"
+        Me.PB_arrow.Size = New System.Drawing.Size(137, 143)
+        Me.PB_arrow.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PB_arrow.TabIndex = 81
+        Me.PB_arrow.TabStop = False
+        Me.PB_arrow.Visible = False
         '
         'btn_Remove
         '
@@ -157,7 +172,6 @@ Partial Class Fm_TunnelRing
         'btn_Add
         '
         Me.btn_Add.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center
-        Me.btn_Add.Enabled = False
         Me.btn_Add.FlatAppearance.BorderSize = 0
         Me.btn_Add.FlatAppearance.CheckedBackColor = System.Drawing.Color.Transparent
         Me.btn_Add.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent
@@ -173,36 +187,55 @@ Partial Class Fm_TunnelRing
         Me.btn_Add.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.btn_Add.UseVisualStyleBackColor = True
         '
-        'L_OuterCH
+        'PB_Chainage
         '
-        Me.L_OuterCH.AutoSize = True
-        Me.L_OuterCH.Location = New System.Drawing.Point(377, 465)
-        Me.L_OuterCH.Name = "L_OuterCH"
-        Me.L_OuterCH.Size = New System.Drawing.Size(0, 19)
-        Me.L_OuterCH.TabIndex = 80
+        Me.PB_Chainage.Image = Global.Tunnel_Convergence.My.Resources.Resources.CH_Negative
+        Me.PB_Chainage.Location = New System.Drawing.Point(130, 215)
+        Me.PB_Chainage.Name = "PB_Chainage"
+        Me.PB_Chainage.Size = New System.Drawing.Size(295, 283)
+        Me.PB_Chainage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
+        Me.PB_Chainage.TabIndex = 78
+        Me.PB_Chainage.TabStop = False
         '
         'L_InnerCH
         '
-        Me.L_InnerCH.AutoSize = True
-        Me.L_InnerCH.Location = New System.Drawing.Point(420, 326)
+        Me.L_InnerCH.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.L_InnerCH.Font = New System.Drawing.Font("Calibri", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.L_InnerCH.ForeColor = System.Drawing.Color.Green
+        Me.L_InnerCH.Location = New System.Drawing.Point(435, 285)
         Me.L_InnerCH.Name = "L_InnerCH"
-        Me.L_InnerCH.Size = New System.Drawing.Size(0, 19)
+        Me.L_InnerCH.Size = New System.Drawing.Size(138, 19)
         Me.L_InnerCH.TabIndex = 80
+        Me.L_InnerCH.Text = "Inner"
+        Me.L_InnerCH.TextAlign = System.Drawing.ContentAlignment.TopRight
+        Me.L_InnerCH.Visible = False
         '
-        'Fm_TunnelRing
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.Label3.Location = New System.Drawing.Point(286, 153)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(21, 19)
+        Me.Label3.TabIndex = 68
+        Me.Label3.Text = "m"
+        '
+        'Fm_Tunnel
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 19.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(600, 550)
-        Me.Controls.Add(Me.tb_NewName)
+        Me.Controls.Add(Me.PB_arrow)
+        Me.Controls.Add(Me.tb_NewTunnel)
         Me.Controls.Add(Me.rb_Negative)
-        Me.Controls.Add(Me.rb_positive)
-        Me.Controls.Add(Me.nud_CHstart)
+        Me.Controls.Add(Me.rb_Positive)
+        Me.Controls.Add(Me.nud_TunnelCHstart)
+        Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.btn_Remove)
         Me.Controls.Add(Me.btn_Add)
-        Me.Controls.Add(Me.cbx_Name)
+        Me.Controls.Add(Me.cbx_Tunnel)
         Me.Controls.Add(Me.Label14)
         Me.Controls.Add(Me.L_InnerCH)
         Me.Controls.Add(Me.L_OuterCH)
@@ -210,8 +243,9 @@ Partial Class Fm_TunnelRing
         Me.Font = New System.Drawing.Font("Calibri", 12.0!)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Margin = New System.Windows.Forms.Padding(4)
-        Me.Name = "Fm_TunnelRing"
-        CType(Me.nud_CHstart, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.Name = "Fm_Tunnel"
+        CType(Me.nud_TunnelCHstart, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PB_arrow, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PB_Chainage, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -219,16 +253,18 @@ Partial Class Fm_TunnelRing
     End Sub
 
     Friend WithEvents rb_Negative As RadioButton
-    Friend WithEvents rb_positive As RadioButton
-    Friend WithEvents nud_CHstart As NumericUpDown
+    Friend WithEvents rb_Positive As RadioButton
+    Friend WithEvents nud_TunnelCHstart As NumericUpDown
     Friend WithEvents Label2 As Label
     Friend WithEvents Label1 As Label
     Friend WithEvents btn_Remove As Button
     Friend WithEvents btn_Add As Button
-    Friend WithEvents cbx_Name As ComboBox
+    Friend WithEvents cbx_Tunnel As ComboBox
     Friend WithEvents Label14 As Label
     Friend WithEvents PB_Chainage As PictureBox
-    Friend WithEvents tb_NewName As TextBox
+    Friend WithEvents tb_NewTunnel As TextBox
     Friend WithEvents L_OuterCH As Label
+    Friend WithEvents PB_arrow As PictureBox
     Friend WithEvents L_InnerCH As Label
+    Friend WithEvents Label3 As Label
 End Class

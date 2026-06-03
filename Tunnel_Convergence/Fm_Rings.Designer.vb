@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
-Partial Class Fm_TunnelRings
+Partial Class Fm_Rings
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -26,17 +26,21 @@ Partial Class Fm_TunnelRings
         Me.Cbx_NumberOfPoints = New System.Windows.Forms.ComboBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.CB_default = New System.Windows.Forms.CheckBox()
-        Me.Lbx_CH = New System.Windows.Forms.ListBox()
+        Me.Lbx_Rings = New System.Windows.Forms.ListBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.cbx_RingName = New System.Windows.Forms.ComboBox()
-        Me.btn_Remove = New System.Windows.Forms.Button()
-        Me.btn_Add = New System.Windows.Forms.Button()
-        Me.PB_TunnelArray = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.cbx_TunnelName = New System.Windows.Forms.ComboBox()
         Me.tb_NewRingName = New System.Windows.Forms.TextBox()
         Me.L_Info = New System.Windows.Forms.Label()
+        Me.btn_Remove = New System.Windows.Forms.Button()
+        Me.btn_Add = New System.Windows.Forms.Button()
+        Me.PB_TunnelArray = New System.Windows.Forms.PictureBox()
+        Me.NUD_Interval = New System.Windows.Forms.NumericUpDown()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
         CType(Me.PB_TunnelArray, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.NUD_Interval, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Label11
@@ -55,15 +59,15 @@ Partial Class Fm_TunnelRings
         Me.Cbx_NumberOfPoints.Enabled = False
         Me.Cbx_NumberOfPoints.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Cbx_NumberOfPoints.FormattingEnabled = True
-        Me.Cbx_NumberOfPoints.Location = New System.Drawing.Point(385, 191)
+        Me.Cbx_NumberOfPoints.Location = New System.Drawing.Point(509, 214)
         Me.Cbx_NumberOfPoints.Name = "Cbx_NumberOfPoints"
-        Me.Cbx_NumberOfPoints.Size = New System.Drawing.Size(190, 27)
+        Me.Cbx_NumberOfPoints.Size = New System.Drawing.Size(67, 27)
         Me.Cbx_NumberOfPoints.TabIndex = 29
         '
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Location = New System.Drawing.Point(385, 169)
+        Me.Label1.Location = New System.Drawing.Point(382, 217)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(121, 19)
         Me.Label1.TabIndex = 30
@@ -72,25 +76,27 @@ Partial Class Fm_TunnelRings
         'CB_default
         '
         Me.CB_default.AutoSize = True
+        Me.CB_default.CheckAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.CB_default.Enabled = False
         Me.CB_default.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.CB_default.Location = New System.Drawing.Point(385, 224)
+        Me.CB_default.Location = New System.Drawing.Point(381, 185)
         Me.CB_default.Name = "CB_default"
         Me.CB_default.Size = New System.Drawing.Size(151, 23)
         Me.CB_default.TabIndex = 34
         Me.CB_default.Text = "Default for all rings"
         Me.CB_default.UseVisualStyleBackColor = True
         '
-        'Lbx_CH
+        'Lbx_Rings
         '
-        Me.Lbx_CH.Enabled = False
-        Me.Lbx_CH.FormattingEnabled = True
-        Me.Lbx_CH.ItemHeight = 19
-        Me.Lbx_CH.Location = New System.Drawing.Point(385, 253)
-        Me.Lbx_CH.Name = "Lbx_CH"
-        Me.Lbx_CH.SelectionMode = System.Windows.Forms.SelectionMode.None
-        Me.Lbx_CH.Size = New System.Drawing.Size(190, 270)
-        Me.Lbx_CH.TabIndex = 35
+        Me.Lbx_Rings.Enabled = False
+        Me.Lbx_Rings.FormattingEnabled = True
+        Me.Lbx_Rings.ItemHeight = 19
+        Me.Lbx_Rings.Location = New System.Drawing.Point(386, 253)
+        Me.Lbx_Rings.Name = "Lbx_Rings"
+        Me.Lbx_Rings.SelectionMode = System.Windows.Forms.SelectionMode.None
+        Me.Lbx_Rings.Size = New System.Drawing.Size(190, 270)
+        Me.Lbx_Rings.Sorted = True
+        Me.Lbx_Rings.TabIndex = 35
         '
         'Label2
         '
@@ -114,6 +120,48 @@ Partial Class Fm_TunnelRings
         Me.cbx_RingName.Name = "cbx_RingName"
         Me.cbx_RingName.Size = New System.Drawing.Size(255, 27)
         Me.cbx_RingName.TabIndex = 76
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.Label3.Location = New System.Drawing.Point(54, 79)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(94, 19)
+        Me.Label3.TabIndex = 77
+        Me.Label3.Text = "Tunnel Name"
+        '
+        'cbx_TunnelName
+        '
+        Me.cbx_TunnelName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cbx_TunnelName.Enabled = False
+        Me.cbx_TunnelName.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.cbx_TunnelName.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.cbx_TunnelName.FormattingEnabled = True
+        Me.cbx_TunnelName.Location = New System.Drawing.Point(164, 76)
+        Me.cbx_TunnelName.Name = "cbx_TunnelName"
+        Me.cbx_TunnelName.Size = New System.Drawing.Size(255, 27)
+        Me.cbx_TunnelName.TabIndex = 78
+        '
+        'tb_NewRingName
+        '
+        Me.tb_NewRingName.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.tb_NewRingName.Location = New System.Drawing.Point(333, 11)
+        Me.tb_NewRingName.MinimumSize = New System.Drawing.Size(0, 27)
+        Me.tb_NewRingName.Name = "tb_NewRingName"
+        Me.tb_NewRingName.Size = New System.Drawing.Size(255, 27)
+        Me.tb_NewRingName.TabIndex = 80
+        Me.tb_NewRingName.Visible = False
+        '
+        'L_Info
+        '
+        Me.L_Info.AutoSize = True
+        Me.L_Info.Location = New System.Drawing.Point(107, 498)
+        Me.L_Info.Name = "L_Info"
+        Me.L_Info.Size = New System.Drawing.Size(160, 19)
+        Me.L_Info.TabIndex = 81
+        Me.L_Info.Text = "(Schematic layout only)"
+        Me.L_Info.Visible = False
         '
         'btn_Remove
         '
@@ -161,62 +209,55 @@ Partial Class Fm_TunnelRings
         Me.PB_TunnelArray.TabIndex = 28
         Me.PB_TunnelArray.TabStop = False
         '
-        'Label3
+        'NUD_Interval
         '
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Calibri", 12.0!)
-        Me.Label3.Location = New System.Drawing.Point(54, 79)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(94, 19)
-        Me.Label3.TabIndex = 77
-        Me.Label3.Text = "Tunnel Name"
+        Me.NUD_Interval.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.NUD_Interval.DecimalPlaces = 3
+        Me.NUD_Interval.Location = New System.Drawing.Point(164, 148)
+        Me.NUD_Interval.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
+        Me.NUD_Interval.Name = "NUD_Interval"
+        Me.NUD_Interval.Size = New System.Drawing.Size(120, 23)
+        Me.NUD_Interval.TabIndex = 82
+        Me.NUD_Interval.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        Me.NUD_Interval.Value = New Decimal(New Integer() {10, 0, 0, 0})
         '
-        'cbx_TunnelName
+        'Label4
         '
-        Me.cbx_TunnelName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cbx_TunnelName.Enabled = False
-        Me.cbx_TunnelName.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.cbx_TunnelName.Font = New System.Drawing.Font("Calibri", 12.0!)
-        Me.cbx_TunnelName.FormattingEnabled = True
-        Me.cbx_TunnelName.Location = New System.Drawing.Point(164, 76)
-        Me.cbx_TunnelName.Name = "cbx_TunnelName"
-        Me.cbx_TunnelName.Size = New System.Drawing.Size(255, 27)
-        Me.cbx_TunnelName.TabIndex = 78
+        Me.Label4.AutoSize = True
+        Me.Label4.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.Label4.Location = New System.Drawing.Point(54, 150)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(58, 19)
+        Me.Label4.TabIndex = 73
+        Me.Label4.Text = "Interval"
         '
-        'tb_NewRingName
+        'Label5
         '
-        Me.tb_NewRingName.BorderStyle = System.Windows.Forms.BorderStyle.None
-        Me.tb_NewRingName.Location = New System.Drawing.Point(164, 147)
-        Me.tb_NewRingName.MinimumSize = New System.Drawing.Size(0, 27)
-        Me.tb_NewRingName.Name = "tb_NewRingName"
-        Me.tb_NewRingName.Size = New System.Drawing.Size(255, 20)
-        Me.tb_NewRingName.TabIndex = 80
-        Me.tb_NewRingName.Visible = False
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.Label5.Location = New System.Drawing.Point(290, 150)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(21, 19)
+        Me.Label5.TabIndex = 83
+        Me.Label5.Text = "m"
         '
-        'L_Info
-        '
-        Me.L_Info.AutoSize = True
-        Me.L_Info.Location = New System.Drawing.Point(107, 498)
-        Me.L_Info.Name = "L_Info"
-        Me.L_Info.Size = New System.Drawing.Size(160, 19)
-        Me.L_Info.TabIndex = 81
-        Me.L_Info.Text = "(Schematic layout only)"
-        Me.L_Info.Visible = False
-        '
-        'Fm_TunnelRings
+        'Fm_Rings
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 19.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(600, 550)
+        Me.Controls.Add(Me.Label5)
+        Me.Controls.Add(Me.NUD_Interval)
         Me.Controls.Add(Me.L_Info)
         Me.Controls.Add(Me.tb_NewRingName)
         Me.Controls.Add(Me.Label3)
         Me.Controls.Add(Me.cbx_TunnelName)
+        Me.Controls.Add(Me.Label4)
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.btn_Remove)
         Me.Controls.Add(Me.btn_Add)
         Me.Controls.Add(Me.cbx_RingName)
-        Me.Controls.Add(Me.Lbx_CH)
+        Me.Controls.Add(Me.Lbx_Rings)
         Me.Controls.Add(Me.CB_default)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.Cbx_NumberOfPoints)
@@ -225,8 +266,9 @@ Partial Class Fm_TunnelRings
         Me.Font = New System.Drawing.Font("Calibri", 12.0!)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Margin = New System.Windows.Forms.Padding(4)
-        Me.Name = "Fm_TunnelRings"
+        Me.Name = "Fm_Rings"
         CType(Me.PB_TunnelArray, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.NUD_Interval, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -237,7 +279,7 @@ Partial Class Fm_TunnelRings
     Friend WithEvents Cbx_NumberOfPoints As ComboBox
     Friend WithEvents Label1 As Label
     Friend WithEvents CB_default As CheckBox
-    Friend WithEvents Lbx_CH As ListBox
+    Friend WithEvents Lbx_Rings As ListBox
     Friend WithEvents Label2 As Label
     Friend WithEvents btn_Remove As Button
     Friend WithEvents btn_Add As Button
@@ -246,4 +288,7 @@ Partial Class Fm_TunnelRings
     Friend WithEvents cbx_TunnelName As ComboBox
     Friend WithEvents tb_NewRingName As TextBox
     Friend WithEvents L_Info As Label
+    Friend WithEvents NUD_Interval As NumericUpDown
+    Friend WithEvents Label4 As Label
+    Friend WithEvents Label5 As Label
 End Class
