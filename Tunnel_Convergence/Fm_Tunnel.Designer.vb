@@ -22,6 +22,7 @@ Partial Class Fm_Tunnel
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.components = New System.ComponentModel.Container()
         Me.rb_Negative = New System.Windows.Forms.RadioButton()
         Me.rb_Positive = New System.Windows.Forms.RadioButton()
         Me.nud_TunnelCHstart = New System.Windows.Forms.NumericUpDown()
@@ -31,12 +32,13 @@ Partial Class Fm_Tunnel
         Me.Label14 = New System.Windows.Forms.Label()
         Me.tb_NewTunnel = New System.Windows.Forms.TextBox()
         Me.L_OuterCH = New System.Windows.Forms.Label()
+        Me.L_InnerCH = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
         Me.PB_arrow = New System.Windows.Forms.PictureBox()
         Me.btn_Remove = New System.Windows.Forms.Button()
         Me.btn_Add = New System.Windows.Forms.Button()
         Me.PB_Chainage = New System.Windows.Forms.PictureBox()
-        Me.L_InnerCH = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
         CType(Me.nud_TunnelCHstart, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PB_arrow, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PB_Chainage, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -141,6 +143,29 @@ Partial Class Fm_Tunnel
         Me.L_OuterCH.Text = "Outer"
         Me.L_OuterCH.Visible = False
         '
+        'L_InnerCH
+        '
+        Me.L_InnerCH.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.L_InnerCH.Font = New System.Drawing.Font("Calibri", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.L_InnerCH.ForeColor = System.Drawing.Color.Green
+        Me.L_InnerCH.Location = New System.Drawing.Point(435, 285)
+        Me.L_InnerCH.Name = "L_InnerCH"
+        Me.L_InnerCH.Size = New System.Drawing.Size(138, 19)
+        Me.L_InnerCH.TabIndex = 80
+        Me.L_InnerCH.Text = "Inner"
+        Me.L_InnerCH.TextAlign = System.Drawing.ContentAlignment.TopRight
+        Me.L_InnerCH.Visible = False
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.Label3.Location = New System.Drawing.Point(286, 153)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(21, 19)
+        Me.Label3.TabIndex = 68
+        Me.Label3.Text = "m"
+        '
         'PB_arrow
         '
         Me.PB_arrow.Image = Global.Tunnel_Convergence.My.Resources.Resources.DirectionArrow
@@ -183,7 +208,7 @@ Partial Class Fm_Tunnel
         Me.btn_Add.Name = "btn_Add"
         Me.btn_Add.Size = New System.Drawing.Size(33, 33)
         Me.btn_Add.TabIndex = 71
-        Me.btn_Add.Tag = ""
+        Me.btn_Add.Tag = "Add"
         Me.btn_Add.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.btn_Add.UseVisualStyleBackColor = True
         '
@@ -197,28 +222,9 @@ Partial Class Fm_Tunnel
         Me.PB_Chainage.TabIndex = 78
         Me.PB_Chainage.TabStop = False
         '
-        'L_InnerCH
+        'Timer1
         '
-        Me.L_InnerCH.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.L_InnerCH.Font = New System.Drawing.Font("Calibri", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.L_InnerCH.ForeColor = System.Drawing.Color.Green
-        Me.L_InnerCH.Location = New System.Drawing.Point(435, 285)
-        Me.L_InnerCH.Name = "L_InnerCH"
-        Me.L_InnerCH.Size = New System.Drawing.Size(138, 19)
-        Me.L_InnerCH.TabIndex = 80
-        Me.L_InnerCH.Text = "Inner"
-        Me.L_InnerCH.TextAlign = System.Drawing.ContentAlignment.TopRight
-        Me.L_InnerCH.Visible = False
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Calibri", 12.0!)
-        Me.Label3.Location = New System.Drawing.Point(286, 153)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(21, 19)
-        Me.Label3.TabIndex = 68
-        Me.Label3.Text = "m"
+        Me.Timer1.Interval = 500
         '
         'Fm_Tunnel
         '
@@ -267,4 +273,5 @@ Partial Class Fm_Tunnel
     Friend WithEvents PB_arrow As PictureBox
     Friend WithEvents L_InnerCH As Label
     Friend WithEvents Label3 As Label
+    Friend WithEvents Timer1 As Timer
 End Class

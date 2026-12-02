@@ -30,11 +30,11 @@ Partial Class Fm_main
         Me.l_Title = New System.Windows.Forms.Label()
         Me.P_Menu = New System.Windows.Forms.Panel()
         Me.Btn_Export = New System.Windows.Forms.Button()
-        Me.Btn_Vectors = New System.Windows.Forms.Button()
+        Me.Btn_Calculations = New System.Windows.Forms.Button()
         Me.Btn_Points = New System.Windows.Forms.Button()
         Me.Btn_Exit = New System.Windows.Forms.Button()
         Me.Btn_Rings = New System.Windows.Forms.Button()
-        Me.Btn_AddTunnel = New System.Windows.Forms.Button()
+        Me.Btn_Tunnel = New System.Windows.Forms.Button()
         Me.P_Main = New System.Windows.Forms.Panel()
         Me.p_Overlay = New System.Windows.Forms.Panel()
         Me.l_Build = New System.Windows.Forms.Label()
@@ -128,11 +128,11 @@ Partial Class Fm_main
         '
         Me.P_Menu.BackColor = System.Drawing.SystemColors.ControlDark
         Me.P_Menu.Controls.Add(Me.Btn_Export)
-        Me.P_Menu.Controls.Add(Me.Btn_Vectors)
+        Me.P_Menu.Controls.Add(Me.Btn_Calculations)
         Me.P_Menu.Controls.Add(Me.Btn_Points)
         Me.P_Menu.Controls.Add(Me.Btn_Exit)
         Me.P_Menu.Controls.Add(Me.Btn_Rings)
-        Me.P_Menu.Controls.Add(Me.Btn_AddTunnel)
+        Me.P_Menu.Controls.Add(Me.Btn_Tunnel)
         Me.P_Menu.Dock = System.Windows.Forms.DockStyle.Left
         Me.P_Menu.Location = New System.Drawing.Point(0, 50)
         Me.P_Menu.Name = "P_Menu"
@@ -149,39 +149,39 @@ Partial Class Fm_main
         Me.Btn_Export.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Btn_Export.Font = New System.Drawing.Font("Calibri", 12.0!)
         Me.Btn_Export.ForeColor = System.Drawing.Color.White
-        Me.Btn_Export.Image = Global.Tunnel_Convergence.My.Resources.Resources.output
+        Me.Btn_Export.Image = Global.Tunnel_Convergence.My.Resources.Resources._function
         Me.Btn_Export.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Btn_Export.Location = New System.Drawing.Point(0, 200)
         Me.Btn_Export.Name = "Btn_Export"
         Me.Btn_Export.Padding = New System.Windows.Forms.Padding(15, 0, 0, 0)
         Me.Btn_Export.Size = New System.Drawing.Size(200, 50)
         Me.Btn_Export.TabIndex = 10
-        Me.Btn_Export.Text = "   Export to GeoMoS"
+        Me.Btn_Export.Text = "   Virtual Sensors"
         Me.Btn_Export.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Btn_Export.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.Btn_Export.UseVisualStyleBackColor = False
         '
-        'Btn_Vectors
+        'Btn_Calculations
         '
-        Me.Btn_Vectors.BackColor = System.Drawing.Color.Transparent
-        Me.Btn_Vectors.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Btn_Vectors.Enabled = False
-        Me.Btn_Vectors.FlatAppearance.BorderSize = 0
-        Me.Btn_Vectors.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DimGray
-        Me.Btn_Vectors.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Btn_Vectors.Font = New System.Drawing.Font("Calibri", 12.0!)
-        Me.Btn_Vectors.ForeColor = System.Drawing.Color.White
-        Me.Btn_Vectors.Image = Global.Tunnel_Convergence.My.Resources.Resources._function
-        Me.Btn_Vectors.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Btn_Vectors.Location = New System.Drawing.Point(0, 150)
-        Me.Btn_Vectors.Name = "Btn_Vectors"
-        Me.Btn_Vectors.Padding = New System.Windows.Forms.Padding(15, 0, 0, 0)
-        Me.Btn_Vectors.Size = New System.Drawing.Size(200, 50)
-        Me.Btn_Vectors.TabIndex = 9
-        Me.Btn_Vectors.Text = "   Define calculations"
-        Me.Btn_Vectors.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Btn_Vectors.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
-        Me.Btn_Vectors.UseVisualStyleBackColor = False
+        Me.Btn_Calculations.BackColor = System.Drawing.Color.Transparent
+        Me.Btn_Calculations.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Btn_Calculations.Enabled = False
+        Me.Btn_Calculations.FlatAppearance.BorderSize = 0
+        Me.Btn_Calculations.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DimGray
+        Me.Btn_Calculations.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Btn_Calculations.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.Btn_Calculations.ForeColor = System.Drawing.Color.White
+        Me.Btn_Calculations.Image = Global.Tunnel_Convergence.My.Resources.Resources.CircleCalc2
+        Me.Btn_Calculations.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Btn_Calculations.Location = New System.Drawing.Point(0, 150)
+        Me.Btn_Calculations.Name = "Btn_Calculations"
+        Me.Btn_Calculations.Padding = New System.Windows.Forms.Padding(15, 0, 0, 0)
+        Me.Btn_Calculations.Size = New System.Drawing.Size(200, 50)
+        Me.Btn_Calculations.TabIndex = 9
+        Me.Btn_Calculations.Text = "   Calculations"
+        Me.Btn_Calculations.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Btn_Calculations.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
+        Me.Btn_Calculations.UseVisualStyleBackColor = False
         '
         'Btn_Points
         '
@@ -200,7 +200,7 @@ Partial Class Fm_main
         Me.Btn_Points.Padding = New System.Windows.Forms.Padding(15, 0, 0, 0)
         Me.Btn_Points.Size = New System.Drawing.Size(200, 50)
         Me.Btn_Points.TabIndex = 8
-        Me.Btn_Points.Text = "   Assign points"
+        Me.Btn_Points.Text = "   Points"
         Me.Btn_Points.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Btn_Points.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.Btn_Points.UseVisualStyleBackColor = False
@@ -241,32 +241,32 @@ Partial Class Fm_main
         Me.Btn_Rings.Padding = New System.Windows.Forms.Padding(15, 0, 0, 0)
         Me.Btn_Rings.Size = New System.Drawing.Size(200, 50)
         Me.Btn_Rings.TabIndex = 11
-        Me.Btn_Rings.Text = "   Setup Rings"
+        Me.Btn_Rings.Text = "   Rings"
         Me.Btn_Rings.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.Btn_Rings.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.Btn_Rings.UseVisualStyleBackColor = False
         '
-        'Btn_AddTunnel
+        'Btn_Tunnel
         '
-        Me.Btn_AddTunnel.BackColor = System.Drawing.Color.Transparent
-        Me.Btn_AddTunnel.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Btn_AddTunnel.Enabled = False
-        Me.Btn_AddTunnel.FlatAppearance.BorderSize = 0
-        Me.Btn_AddTunnel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DimGray
-        Me.Btn_AddTunnel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Btn_AddTunnel.Font = New System.Drawing.Font("Calibri", 12.0!)
-        Me.Btn_AddTunnel.ForeColor = System.Drawing.Color.White
-        Me.Btn_AddTunnel.Image = Global.Tunnel_Convergence.My.Resources.Resources.Rings
-        Me.Btn_AddTunnel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Btn_AddTunnel.Location = New System.Drawing.Point(0, 0)
-        Me.Btn_AddTunnel.Name = "Btn_AddTunnel"
-        Me.Btn_AddTunnel.Padding = New System.Windows.Forms.Padding(15, 0, 0, 0)
-        Me.Btn_AddTunnel.Size = New System.Drawing.Size(200, 50)
-        Me.Btn_AddTunnel.TabIndex = 7
-        Me.Btn_AddTunnel.Text = "   Setup Tunnel"
-        Me.Btn_AddTunnel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Btn_AddTunnel.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
-        Me.Btn_AddTunnel.UseVisualStyleBackColor = False
+        Me.Btn_Tunnel.BackColor = System.Drawing.Color.Transparent
+        Me.Btn_Tunnel.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Btn_Tunnel.Enabled = False
+        Me.Btn_Tunnel.FlatAppearance.BorderSize = 0
+        Me.Btn_Tunnel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.DimGray
+        Me.Btn_Tunnel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Btn_Tunnel.Font = New System.Drawing.Font("Calibri", 12.0!)
+        Me.Btn_Tunnel.ForeColor = System.Drawing.Color.White
+        Me.Btn_Tunnel.Image = Global.Tunnel_Convergence.My.Resources.Resources.Rings
+        Me.Btn_Tunnel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Btn_Tunnel.Location = New System.Drawing.Point(0, 0)
+        Me.Btn_Tunnel.Name = "Btn_Tunnel"
+        Me.Btn_Tunnel.Padding = New System.Windows.Forms.Padding(15, 0, 0, 0)
+        Me.Btn_Tunnel.Size = New System.Drawing.Size(200, 50)
+        Me.Btn_Tunnel.TabIndex = 7
+        Me.Btn_Tunnel.Text = "   Tunnels"
+        Me.Btn_Tunnel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Btn_Tunnel.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
+        Me.Btn_Tunnel.UseVisualStyleBackColor = False
         '
         'P_Main
         '
@@ -345,9 +345,9 @@ Partial Class Fm_main
     Friend WithEvents P_Menu As Panel
     Friend WithEvents Btn_Exit As Button
     Friend WithEvents Btn_Points As Button
-    Friend WithEvents Btn_AddTunnel As Button
+    Friend WithEvents Btn_Tunnel As Button
     Friend WithEvents Btn_Export As Button
-    Friend WithEvents Btn_Vectors As Button
+    Friend WithEvents Btn_Calculations As Button
     Public WithEvents Btn_Project As Button
     Friend WithEvents btn_info As Button
     Friend WithEvents P_Main As Panel

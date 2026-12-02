@@ -1,7 +1,5 @@
 ﻿Imports System.ComponentModel
 Imports System.Data.SqlClient
-Imports System.Net.NetworkInformation
-Imports Newtonsoft
 Imports Newtonsoft.Json
 
 Public Class TunnelConvergence_Settings
@@ -35,9 +33,13 @@ Public Class TunnelConvergence_Settings
     End Sub
 End Class
 Public Class ProjectData
+    <JsonIgnore>
     Public Property ActiveTunnelID As Integer
     Public Property Hostname As String
     Public Property GeoMoS_Project As String
+    Public Property OverwriteVirtualSensors As Boolean = True
+    Public Property DataAge As Double = 6.0
+    <JsonIgnore>
     Public Property GeoMoS_Status As Boolean = True
     Private _Connection As String
     <JsonIgnore>
@@ -74,8 +76,6 @@ Public Class ProjectData
     End Function
     <JsonIgnore>
     Public Property Prisms As List(Of Prism)
-    Public Property DataAge As Double = 6.0
-    Public Property OverwriteVirtualSensors As Boolean = True
     Public Sub New()
         Tunnels = New BindingList(Of Tunnel)()
         Prisms = New List(Of Prism)
@@ -112,20 +112,20 @@ End Class
 
 
 Public Class Tunnel
-    Public Property Export As Boolean = True
     Public Property Name As String
+    <JsonIgnore>
     Public Property ActiveRingID As Integer
-    Public Property Rings As BindingList(Of Ring)
-    Public Property Diameter As Double = 0D
     Public Property ChainageStart As Double = 0D
     Public Property ChainageInterval As Double = 10D
-    Public Property directionPositive As Boolean
+    Public Property DirectionPositive As Boolean
+    Public Property Export As Boolean = True
+    Public Property Rings As BindingList(Of Ring)
     Public Function AddRing(RingName As String, NumberOfPoints As Integer) As Ring
-        If Rings.Any(Function(r) r.Name = RingName) Then
+        If Rings.Any(Function(r) r.RingName = RingName) Then
             Return Nothing
         End If
 
-        Dim newRing As New Ring() With {.Name = RingName,
+        Dim newRing As New Ring() With {.RingName = RingName,
                                         .ArrayItems = NumberOfPoints}
 
         Rings.Add(newRing)
@@ -137,14 +137,52 @@ Public Class Tunnel
 
     Public Sub New()
         Rings = New BindingList(Of Ring)()
+        AddHandler Rings.ListChanged, AddressOf Rings_ListChanged
     End Sub
+    Private Sub Rings_ListChanged(sender As Object, e As ComponentModel.ListChangedEventArgs)
+
+        If e.ListChangedType = ComponentModel.ListChangedType.ItemAdded Then
+
+            Dim r = Rings(e.NewIndex)
+
+            If r IsNot Nothing Then
+                r.WireEvents()
+            End If
+
+        End If
+
+    End Sub
+
 End Class
 
 Public Class Ring
+    Public Property RingName As String
+    Public Property Chainage As Double
+    Public Property Point_ID As Integer?
+    Public ReadOnly Property Coordinate As Coordinate
+        Get
+            Return If(IsComputed, RingCentre.Coordinate, DefinedCenter)
+        End Get
+    End Property
+    <JsonIgnore>
+    Public ReadOnly Property Radius As Double
+        Get
+            Return If(IsComputed, ComputedRadius, DefinedRadius)
+        End Get
+    End Property
+    <JsonIgnore>
+    Public ReadOnly Property StdDevRadius As Double
+        Get
+            Return If(IsComputed, ComputedStdDev, 0)
+        End Get
+    End Property
+    Public Property LocalBearing As Double
     Public Property Export As Boolean = True
+    <JsonIgnore>
     Public Property IsComputed As Boolean = True
+    <JsonIgnore>
+    Public Property CreateNew As Boolean = True
     Public Property Prisms As BindingList(Of Prism)
-
     Private _arrayItems As Integer = 2
     <JsonIgnore>
     Public Property ArrayItems As Integer
@@ -159,19 +197,19 @@ Public Class Ring
         End Set
     End Property
 
-    Public Property Chainage As Double
-    Public Property Name As String
-    Public Property Point As Prism = New Prism
+
+    <JsonIgnore>
+    Public Property RingCentre As Prism = New Prism
     <JsonIgnore>
     Public ReadOnly Property DisplayText As String
         Get
-            Return $"{Name} – {ArrayItems} points"
+            Return $"{RingName} – {ArrayItems} points"
         End Get
     End Property
 
     ' ✅ Computed results
-    <JsonIgnore>
-    Public Property ComputedCenter As Coordinate = New Coordinate()
+    '<JsonIgnore>
+    'Public Property ComputedCenter As Coordinate = New Coordinate()
     <JsonIgnore>
     Public Property ComputedRadius As Double = 0.0
     <JsonIgnore>
@@ -183,26 +221,25 @@ Public Class Ring
     <JsonIgnore>
     Public Property DefinedRadius As Double = 0.0
 
-    Public ReadOnly Property Coordinate As Coordinate
-        Get
-            Return If(IsComputed, ComputedCenter, DefinedCenter)
-        End Get
-    End Property
 
-    Public ReadOnly Property Radius As Double
-        Get
-            Return If(IsComputed, ComputedRadius, DefinedRadius)
-        End Get
-    End Property
-    Public ReadOnly Property StdDevRadius As Double
-        Get
-            Return If(IsComputed, ComputedStdDev, 0)
-        End Get
-    End Property
+
+
 
     Public Sub New()
         Prisms = New BindingList(Of Prism)()
         'EnsurePrismCount()
+        AddHandler Prisms.ListChanged, AddressOf Prisms_ListChanged
+    End Sub
+
+    Private Sub Prisms_ListChanged(sender As Object, e As ComponentModel.ListChangedEventArgs)
+        If e.ListChangedType = ComponentModel.ListChangedType.ItemAdded Then
+            Dim p = Prisms(e.NewIndex)
+
+            If p?.Coordinate IsNot Nothing Then
+                AddHandler p.Coordinate.PropertyChanged, AddressOf CoordinateChanged
+            End If
+        End If
+
     End Sub
 
     Private Sub EnsurePrismCount()
@@ -216,30 +253,41 @@ Public Class Ring
     End Sub
 
     Public Sub RecalculateIfComplete()
+        Fm_main.Btn_Calculations.Enabled = False
+        Fm_main.Btn_Export.Enabled = False
 
-        If Prisms Is Nothing Then Exit Sub
+        ' Fail fast if list is missing, empty, or not fully assigned
+        If Prisms Is Nothing OrElse Not Prisms.Any() OrElse Not Prisms.All(Function(p) p IsNot Nothing AndAlso p.Assigned) Then
+            RingCentre.Coordinate = Nothing
+            ComputedRadius = Nothing
+            ComputedStdDev = Nothing
+            Return
+        End If
 
+        ' Continue only if safe
         Dim valid = Prisms.Where(Function(p) p.Point_ID.HasValue AndAlso p.Point_ID <> 0).ToList()
 
         ' Define your own “complete” rule
-        If valid.Count < 3 Then Exit Sub   ' or your required count
+        If valid.Count < 3 Then Exit Sub
 
         Dim result = FitCircle3D(valid)
 
-        ComputedCenter = result.Center
+        RingCentre.Coordinate = result.Center
         ComputedRadius = result.Radius
         ComputedStdDev = result.StdDev
 
-        If Point Is Nothing Then Point = New Prism()
-
-        Point.Name = Name & "_Centre"
-        Point.Coordinate = New Coordinate With {
-        .Easting = result.Center.Easting,
-        .Northing = result.Center.Northing,
-        .Height = result.Center.Height
-    }
+        Fm_main.Btn_Calculations.Enabled = True
+        Fm_main.Btn_Export.Enabled = True
 
     End Sub
+    Public Sub ComputeChainage(tunnelStart As Double, directionPositive As Boolean)
+        If directionPositive Then
+            Chainage = tunnelStart + RingCentre.Coordinate.Easting
+        Else
+            Chainage = tunnelStart - RingCentre.Coordinate.Easting
+        End If
+    End Sub
+
     Public Shared Function FitCircle3D(points As List(Of Prism)) As (Center As Coordinate, Radius As Double, StdDev As Double)
 
         Dim n = points.Count
@@ -346,6 +394,27 @@ Public Class Ring
         Return (New Coordinate With {.Easting = centerX, .Northing = centerY, .Height = centerZ}, r, stdDev)
 
     End Function
+    Public Sub WireEvents()
+
+        ' Wire RingCentre
+        If RingCentre?.Coordinate IsNot Nothing Then
+            AddHandler RingCentre.Coordinate.PropertyChanged, AddressOf CoordinateChanged
+        End If
+
+        ' Wire all Prisms
+        If Prisms IsNot Nothing Then
+            For Each p In Prisms
+                If p?.Coordinate IsNot Nothing Then
+                    AddHandler p.Coordinate.PropertyChanged, AddressOf CoordinateChanged
+                End If
+            Next
+        End If
+
+    End Sub
+
+    Private Sub CoordinateChanged(sender As Object, e As ComponentModel.PropertyChangedEventArgs)
+        RecalculateIfComplete()
+    End Sub
 
 End Class
 
@@ -372,8 +441,50 @@ Public Class Prism
 
 End Class
 
+
+
 Public Class Coordinate
-    Public Property Easting As Double = 0D
-    Public Property Northing As Double = 0D
-    Public Property Height As Double = 0D
+    Implements INotifyPropertyChanged
+
+    Private _easting As Double = 0D
+    Public Property Easting As Double
+        Get
+            Return _easting
+        End Get
+        Set(value As Double)
+            If _easting <> value Then
+                _easting = value
+                RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(NameOf(Easting)))
+            End If
+        End Set
+    End Property
+
+    Private _northing As Double = 0D
+    Public Property Northing As Double
+        Get
+            Return _northing
+        End Get
+        Set(value As Double)
+            If _northing <> value Then
+                _northing = value
+                RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(NameOf(Northing)))
+            End If
+        End Set
+    End Property
+
+    Private _height As Double = 0D
+    Public Property Height As Double
+        Get
+            Return _height
+        End Get
+        Set(value As Double)
+            If _height <> value Then
+                _height = value
+                RaiseEvent PropertyChanged(Me, New PropertyChangedEventArgs(NameOf(Height)))
+            End If
+        End Set
+    End Property
+
+    Public Event PropertyChanged As PropertyChangedEventHandler Implements INotifyPropertyChanged.PropertyChanged
+
 End Class

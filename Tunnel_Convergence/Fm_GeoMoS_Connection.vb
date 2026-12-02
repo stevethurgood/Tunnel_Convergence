@@ -1,6 +1,7 @@
 ﻿Imports System.Data.SqlClient
 Imports System.IO
 Imports System.Net
+Imports System.Runtime.Remoting.Messaging
 Imports System.Text.RegularExpressions
 Imports System.Windows
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement
@@ -86,7 +87,15 @@ Public Class Fm_GeoMoS_Connection
             btn_Remove.Visible = True
             btn_Edit.Visible = True
             Fm_main.l_Project.Text = Config.ActiveProject
-            Config.Projects(Config.ActiveProject).LoadPrisms()
+
+            If Not String.IsNullOrWhiteSpace(Config.ActiveProject) _
+               AndAlso Config.Projects.ContainsKey(Config.ActiveProject) _
+               AndAlso Not String.IsNullOrWhiteSpace(Config.Projects(Config.ActiveProject).GeoMoS_Project) Then
+
+                Config.Projects(Config.ActiveProject).LoadPrisms()
+
+            End If
+
 
         End If
     End Sub
@@ -105,7 +114,11 @@ Public Class Fm_GeoMoS_Connection
         'cbx_Projects.DataSource = New BindingSource(Config.Projects, Nothing)
         'cbx_Projects.DisplayMember = "Key" ' What the user sees
         'cbx_Projects.ValueMember = "Value"
-        cbx_GeoMoS_Projects.SelectedIndex = cbx_Projects.Items.Count - 1
+
+        If cbx_GeoMoS_Projects.Items.Count > 0 AndAlso Not String.IsNullOrWhiteSpace(Config.Projects(Config.ActiveProject).GeoMoS_Project) Then
+            'cbx_GeoMoS_Projects.SelectedIndex = cbx_Projects.Items.Count - 1
+            cbx_GeoMoS_Projects.SelectedItem = Project.GeoMoS_Project
+        End If
 
         tb_Project.Enabled = False
         Refresh()
@@ -201,9 +214,12 @@ Public Class Fm_GeoMoS_Connection
         End If
         update_ProjectsCBX()
 
+        SQLquery = "ALTER DATABASE CURRENT" & vbCrLf _
+                 & "Set COMPATIBILITY_LEVEL = 150;"
+        SQLsend(Project.Connection, SQLquery)
+
         cbx_Projects.Visible = True
         gb_connection.Enabled = False
-
 
         If cbx_Projects.Visible And btn_Add.Enabled And btn_Remove.Enabled Then
             For Each btn As Windows.Forms.Button In Fm_main.P_Title.Controls.OfType(Of Windows.Forms.Button)()
@@ -211,7 +227,7 @@ Public Class Fm_GeoMoS_Connection
             Next
 
             ' Set button property
-            Fm_main.Btn_AddTunnel.Enabled = True
+            Fm_main.Btn_Tunnel.Enabled = True
         End If
         Fm_main.Config = Config
 
@@ -226,7 +242,122 @@ Public Class Fm_GeoMoS_Connection
         Catch ex As Exception
             Stop
         End Try
+        If cbx_GeoMoS_Projects.Items.Count > 0 Then Fm_main.Btn_AddTunnel_Click(sender, e)
+        Checknames()
     End Sub
+    Public Function Checknames() As Boolean
+
+
+
+
+        Dim SQLquery As String = "Declare @Results TABLE (
+    ID INT,
+    OldName NVARCHAR(64),
+    NewName NVARCHAR(64),
+    Result NVARCHAR(100)
+);
+-- 1. UPDATE
+WITH Cleaned AS (
+    SELECT 
+        p.ID,
+        p.Name,
+        CleanedName = REPLACE(
+                           TRANSLATE(p.Name, '+-*/%=<>', '        '),
+                           ' ',
+                           ''
+                       )
+    FROM Points p
+    WHERE PATINDEX('%[-+*/%=<>]%', p.Name) > 0
+),
+Checks AS (
+    SELECT 
+        c.*,
+        ExistsAlready = CASE 
+            WHEN EXISTS (
+                SELECT 1 
+                FROM Points p2
+                WHERE p2.Name = c.CleanedName
+                  AND p2.Name <> c.Name
+            ) THEN 1 ELSE 0 END,
+        DuplicateInBatch = CASE 
+            WHEN COUNT(*) OVER (PARTITION BY c.CleanedName) > 1 
+            THEN 1 ELSE 0 END
+    FROM Cleaned c
+)
+UPDATE p
+SET Name = c.CleanedName
+OUTPUT 
+    inserted.ID,
+    deleted.Name,
+    inserted.Name,
+    'UPDATED'
+INTO @Results
+FROM Points p
+INNER JOIN Checks c ON p.ID = c.ID
+WHERE c.ExistsAlready = 0
+  AND c.DuplicateInBatch = 0;
+
+
+-- 2. FAILED rows (repeat CTE)
+WITH Cleaned AS (
+    SELECT 
+        p.ID,
+        p.Name,
+        CleanedName = REPLACE(
+                           TRANSLATE(p.Name, '+-*/%=<>', '        '),
+                           ' ',
+                           ''
+                       )
+    FROM Points p
+    WHERE PATINDEX('%[-+*/%=<>]%', p.Name) > 0
+),
+Checks AS (
+    SELECT 
+        c.*,
+        ExistsAlready = CASE 
+            WHEN EXISTS (
+                SELECT 1 
+                FROM Points p2
+                WHERE p2.Name = c.CleanedName
+                  AND p2.Name <> c.Name
+            ) THEN 1 ELSE 0 END,
+        DuplicateInBatch = CASE 
+            WHEN COUNT(*) OVER (PARTITION BY c.CleanedName) > 1 
+            THEN 1 ELSE 0 END
+    FROM Cleaned c
+)
+INSERT INTO @Results (ID, OldName, NewName, Result)
+SELECT 
+    c.ID,
+    c.Name,
+    c.CleanedName,
+    'FAILED: ' +
+    CONCAT(
+        CASE WHEN c.ExistsAlready = 1 THEN 'Name exists; ' ELSE '' END,
+        CASE WHEN c.DuplicateInBatch = 1 THEN 'Duplicate in batch; ' ELSE '' END
+    )
+FROM Checks c
+WHERE c.ExistsAlready = 1
+   OR c.DuplicateInBatch = 1;
+
+
+-- 3. Final output
+SELECT * FROM @Results;
+"
+        Dim dsTemp As New DataSet
+        SQLSelectRows(dsTemp, "BadNames", Project.Connection, SQLquery)
+        Dim dt As DataTable = dsTemp.Tables("BadNames")
+        If dt.Rows.Count > 0 Then
+            Dim report As String = "The following points have invalid characters in their names and could not be automatically renamed:" & vbCrLf & vbCrLf
+            For Each row As DataRow In dt.Rows
+                report &= $"{row("OldName")}  >>   {row("NewName")}, Status: {row("Result")}" & vbCrLf
+            Next
+            MessageBox.Show(report, "Points with Invalid Characters", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End If
+
+        Return dt.AsEnumerable().All(Function(r) r.Field(Of String)("Result") = "UPDATED")
+
+    End Function
 
     'Private Sub rb_CheckedChanged(sender As Object, e As EventArgs) Handles rb_local.CheckedChanged, rb_Remote.CheckedChanged
     '    'If gb_connection.Enabled = False Then Exit Sub
@@ -453,7 +584,7 @@ Public Class Fm_GeoMoS_Connection
             For Each btn As Windows.Forms.Button In Fm_main.P_Title.Controls.OfType(Of Windows.Forms.Button)()
                 btn.Enabled = Not gb_connection.Enabled
             Next
-            Fm_main.Btn_AddTunnel.Enabled = Not gb_connection.Enabled
+            Fm_main.Btn_Tunnel.Enabled = Not gb_connection.Enabled
             Fm_main.Btn_Exit.Enabled = True
         End If
 
@@ -479,7 +610,7 @@ Public Class Fm_GeoMoS_Connection
         If cbx_Projects.ValueMember = "" Then Exit Sub
         btn_Edit.Enabled = True
         Dim selectedItem As KeyValuePair(Of String, ProjectData) = CType(cbx_Projects.SelectedItem, KeyValuePair(Of String, ProjectData))
-        Config.ActiveProject = selectedItem.Key
+        If selectedItem.Key IsNot Nothing Then Config.ActiveProject = selectedItem.Key
 
         Try
             Project = Config.Projects(Config.ActiveProject)
@@ -488,23 +619,22 @@ Public Class Fm_GeoMoS_Connection
             gb_connection.Enabled = False
             tb_Project.Enabled = False
             tb_Project.Text = Config.ActiveProject
-
+            tb_IP.Text = Project.Hostname
             Select Case Project.Hostname
                 Case "(local)", "127.0.0.1"
                     rb_local.Checked = True
                     rb_local.PerformClick()
 
                 Case Else
+                    rb_Remote.Checked = True
                     rb_Remote.PerformClick()
 
             End Select
-            cbx_GeoMoS_Projects.Text = Project.GeoMoS_Project
-
+            Me.Refresh()
+            btn_Test_Click(sender, e)
+            cbx_GeoMoS_Projects.SelectedValue = Project.GeoMoS_Project
             Fm_Points.Close()
-            Me.Refresh()
-
             Fm_Rings.Close()
-            Me.Refresh()
             Fm_Tunnel.Close()
             Me.Refresh()
 
@@ -530,6 +660,10 @@ Public Class Fm_GeoMoS_Connection
 
     Private Sub Fm_GeoMoS_Connection_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         tb_Project.Focus()
+    End Sub
+
+    Private Sub btn_Add_EnabledChanged(sender As Object, e As EventArgs) Handles btn_Add.EnabledChanged
+
     End Sub
 End Class
 Public Class SqlServerVersion

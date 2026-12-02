@@ -471,14 +471,40 @@ Public Module Public_Functions
         Loop
         FileList = Split(sTemp, "|")
     End Function
-    Public Function SQLSelectRows(dataSet As DataSet, DataSetName As String, connection As String, query As String) As DataSet
-        Dim SQLConn As New SqlConnection(connection)
-        Dim adapter As New SqlDataAdapter()
-        adapter.SelectCommand = New SqlCommand(query, SQLConn)
-        adapter.Fill(dataSet, DataSetName)
+    Public Function SQLSelectRows(
+    dataSet As DataSet,
+    dataSetName As String,
+    connection As String,
+    query As String
+) As DataSet
+
+        Using SQLConn As New SqlConnection(connection),
+          adapter As New SqlDataAdapter(query, SQLConn)
+
+            Try
+                Dim rowsAdded As Integer = adapter.Fill(dataSet, dataSetName)
+
+                ' ✅ Ensure table exists even if zero rows returned
+                If Not dataSet.Tables.Contains(dataSetName) Then
+                    dataSet.Tables.Add(dataSetName)
+                End If
+
+                ' ✅ Optional: you can react to zero rows here
+                ' If rowsAdded = 0 Then
+                '     ' Handle no results
+                ' End If
+
+            Catch ex As Exception
+
+            End Try
+
+        End Using
+
         Return dataSet
-        SQLConn.Close()
+
     End Function
+
+
     Public Function SQLvalue(connection As String, SQLquery As String)
         Dim SQLConn As New SqlConnection(connection)
         Dim cmd As New SqlCommand

@@ -29,7 +29,7 @@ Public Class Fm_Rings
             End If
 
             btn_Add.Enabled = True
-
+            If Project.Tunnels(Project.ActiveTunnelID).Rings.Count = 1 Then CB_default.Checked = True
         Else
             cbx_TunnelName.DataSource = Nothing
             cbx_TunnelName.Enabled = False
@@ -47,7 +47,7 @@ Public Class Fm_Rings
             cbx_RingName.SelectedIndex = RingID
         Catch ex As Exception
             cbx_RingName.Enabled = False
-            Fm_main.Btn_Vectors.Enabled = False
+            Fm_main.Btn_Calculations.Enabled = False
             Fm_main.Btn_Points.Enabled = False
         End Try
         cbx_TunnelName.Enabled = (Project.Tunnels.Count >= 2)
@@ -112,7 +112,7 @@ Public Class Fm_Rings
             Dim exists As Boolean
 
             Do
-                exists = Tunnel.Rings.Any(Function(r) r.Name.Equals(newName, StringComparison.OrdinalIgnoreCase))
+                exists = Tunnel.Rings.Any(Function(r) r.RingName.Equals(newName, StringComparison.OrdinalIgnoreCase))
                 If exists Then
                     ' Convert 0=a, 1=b, 2=c etc.
                     Dim suffix As String = Chr(97 + suffixIndex) ' 97 = "a"
@@ -161,7 +161,7 @@ Public Class Fm_Rings
            Project.Tunnels(Project.ActiveTunnelID) IsNot Nothing AndAlso
            Project.Tunnels(Project.ActiveTunnelID).Rings IsNot Nothing Then
             cbx_RingName.DataSource = Project.Tunnels(Project.ActiveTunnelID).Rings
-            cbx_RingName.DisplayMember = "Name"
+            cbx_RingName.DisplayMember = "RingName"
         End If
 
         Update_List()
@@ -181,7 +181,7 @@ Public Class Fm_Rings
         If tunnel Is Nothing OrElse tunnel.Rings Is Nothing Then Exit Sub
 
         For Each item As Ring In tunnel.Rings
-            Lbx_Rings.Items.Add($"{item.Name}: {item.ArrayItems + 3}")
+            Lbx_Rings.Items.Add($"{item.RingName}: {item.ArrayItems + 3}")
         Next
 
     End Sub
@@ -231,24 +231,29 @@ Public Class Fm_Rings
         Update_List()
     End Sub
 
-    Private Sub Cbx_NumberOfPoints_EnabledChanged(sender As Object, e As EventArgs) Handles Cbx_NumberOfPoints.EnabledChanged
-        'If Cbx_NumberOfPoints.SelectedIndex Is Nothing Then
-        Dim value As Integer = Cbx_NumberOfPoints.SelectedValue ' default value
-        Try
-            If cbx_RingName.SelectedIndex >= 0 Then
-                value = Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings(cbx_RingName.SelectedIndex).ArrayItems
-            End If
-        Catch ex As Exception
+    'Private Sub Cbx_NumberOfPoints_EnabledChanged(sender As Object, e As EventArgs) Handles Cbx_NumberOfPoints.EnabledChanged
+    '    'If Cbx_NumberOfPoints.SelectedIndex Is Nothing Then
+    '    Dim value As Integer = Cbx_NumberOfPoints.SelectedValue ' default value
+    '    Try
+    '        If cbx_RingName.SelectedIndex >= 0 Then
+    '            value = Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings(cbx_RingName.SelectedIndex).ArrayItems
+    '        End If
+    '    Catch ex As Exception
 
-        End Try
-        Try
-            Cbx_NumberOfPoints.SelectedIndex = value
-        Catch ex As Exception
+    '    End Try
+    '    Try
+    '        RemoveHandler Btn_Calculations.EnabledChanged, AddressOf Cbx_NumberOfPoints_EnabledChanged
+    '        Btn_Calculations.Enabled = False
+    '        AddHandler Btn_Calculations.EnabledChanged, AddressOf Cbx_NumberOfPoints_EnabledChanged
 
-        End Try
-        'Lbx_CH.Visible = Cbx_NumberOfPoints.Enabled
-        CB_default.Enabled = Cbx_NumberOfPoints.Enabled
-    End Sub
+    '        Cbx_NumberOfPoints.SelectedIndex = value
+
+    '    Catch ex As Exception
+
+    '    End Try
+    '    'Lbx_CH.Visible = Cbx_NumberOfPoints.Enabled
+    '    CB_default.Enabled = Cbx_NumberOfPoints.Enabled
+    'End Sub
 
     Private Sub cbx_TunnelName_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cbx_TunnelName.SelectedIndexChanged
         Project.ActiveTunnelID = cbx_TunnelName.SelectedIndex

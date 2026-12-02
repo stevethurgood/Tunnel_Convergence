@@ -1,10 +1,46 @@
-﻿Public Class Fm_Tunnel
+﻿Imports System.Windows.Forms.VisualStyles.VisualStyleElement
+
+Public Class Fm_Tunnel
 
     Public Project As ProjectData = Fm_main.Config.Projects(Fm_main.Config.ActiveProject)
 
     Private _CH_BaseFont As Font
     Private _CH_BaseColor As Color
     Private originalImage As Image
+    Private flashCount As Integer = 0
+    Private flashState As Boolean = False
+
+
+    Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
+
+        flashState = Not flashState
+        flashCount += 1
+
+        btn_Add.Image = If(flashState, My.Resources.AddGreen, My.Resources.add)
+        btn_Add.Image.Tag = "Add"
+        'If flashCount > 10 Then ' ~5 seconds
+        '    Timer1.Stop()
+        '    btn_Add.Image = My.Resources.add
+        '    flashCount = 0
+        'End If
+    End Sub
+
+    Private Sub UpdateImageState()
+
+        Dim hasData As Boolean =
+        cbx_Tunnel.DataSource IsNot Nothing OrElse cbx_Tunnel.Items.Count > 0
+
+        If hasData Then
+            Timer1.Stop()
+            btn_Add.Image = My.Resources.AddGreen
+            btn_Add.Image.Tag = "Add"
+        Else
+            Timer1.Start() ' flash if missing data
+        End If
+
+    End Sub
+
+
 
     Private Sub Fm_TunnelRing_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         originalImage = PB_arrow.Image
@@ -38,7 +74,7 @@
         nud_TunnelCHstart.Enabled = (cbx_Tunnel.Items.Count > 0)
         'btn_Add.Enabled = (Project.Tunnels.Count > 0)
         btn_Remove.Enabled = (Project.Tunnels.Count > 1)
-
+        Timer1.Start()
     End Sub
     Public Sub OnDisplayed()
 
@@ -106,6 +142,8 @@
     End Sub
 
     Private Sub btn_Add_Click(sender As Object, e As EventArgs) Handles btn_Add.Click
+        Timer1.Stop()
+
         If btn_Add.Image.Tag = "Add" Then
             tb_NewTunnel.Visible = True
             Dim i As Int16 = 1
@@ -151,7 +189,7 @@
     End Sub
 
     Private Sub cbx_LineName_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cbx_Tunnel.SelectedIndexChanged
-        nud_TunnelCHstart.Value = Project.Tunnels(cbx_Tunnel.SelectedIndex).chainageStart
+        nud_TunnelCHstart.Value = Project.Tunnels(cbx_Tunnel.SelectedIndex).ChainageStart
         If Project.Tunnels(cbx_Tunnel.SelectedIndex).directionPositive Then
             rb_Positive.Checked = True
         Else

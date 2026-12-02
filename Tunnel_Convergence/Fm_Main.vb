@@ -60,8 +60,15 @@ Public Class Fm_main
             Config = JsonConvert.DeserializeObject(Of TunnelConvergence_Settings)(json)
             Project = Config.Projects(Config.ActiveProject)
             UpdateAssignedFlags(Project)
+            For Each tunnel In Config.Projects(Config.ActiveProject).Tunnels
+                For Each ring In tunnel.Rings
+                    ring.WireEvents()
+                Next
+            Next
             Project.LoadPrisms()
             l_Project.Text = Config.ActiveProject
+
+
 
             'Initialise forms and load data
             With Fm_GeoMoS_Connection
@@ -111,6 +118,7 @@ Public Class Fm_main
 
 
     End Sub
+
     Private Sub UpdateAssignedFlags(project As ProjectData)
 
         ' 1. Build a lookup of assigned prism IDs from ALL tunnels/rings
@@ -132,13 +140,13 @@ Public Class Fm_main
         Me.Close()
     End Sub
 
-    Private Sub Btn_AddTunnel_Click(sender As Object, e As EventArgs) Handles Btn_AddTunnel.Click
+    Sub Btn_AddTunnel_Click(sender As Object, e As EventArgs) Handles Btn_Tunnel.Click, Btn_Tunnel.Click
         P_Main.Controls.Clear()
         P_Main.Visible = True
         For Each btn As Button In P_Menu.Controls.OfType(Of Button)()
             btn.BackColor = Color.Transparent  ' Use the form's background color            
         Next
-        Btn_AddTunnel.BackColor = Color.MediumAquamarine
+        Btn_Tunnel.BackColor = Color.MediumAquamarine
         Btn_Exit.BackColor = Color.Black
         Btn_Exit.Enabled = True
         With Fm_Tunnel
@@ -169,13 +177,13 @@ Public Class Fm_main
         Fm_Points.OnDisplayed()
     End Sub
 
-    Private Sub Btn_Vectors_Click(sender As Object, e As EventArgs) Handles Btn_Vectors.Click
+    Private Sub Btn_Calculations_Click(sender As Object, e As EventArgs) Handles Btn_Calculations.Click
         P_Main.Controls.Clear()
         P_Main.Visible = True
         For Each btn As Button In P_Menu.Controls.OfType(Of Button)()
             btn.BackColor = Color.Transparent  ' Use the form's background color            
         Next
-        Btn_Vectors.BackColor = Color.MediumAquamarine
+        Btn_Calculations.BackColor = Color.MediumAquamarine
         Btn_Exit.BackColor = Color.Black
         Btn_Exit.Enabled = True
         With Fm_Calcs
@@ -332,45 +340,83 @@ Public Class Fm_main
             RemoveHandler Btn_Export.EnabledChanged, AddressOf Btn_Export_EnabledChanged
             Btn_Export.Enabled = False
             AddHandler Btn_Export.EnabledChanged, AddressOf Btn_Export_EnabledChanged
+            RemoveHandler Btn_Calculations.EnabledChanged, AddressOf Btn_Calculations_EnabledChanged
+            Btn_Calculations.Enabled = False
+            AddHandler Btn_Calculations.EnabledChanged, AddressOf Btn_Calculations_EnabledChanged
         End Try
 
     End Sub
 
-    Private Sub Btn_AddTunnel_EnabledChanged(sender As Object, e As EventArgs) Handles Btn_AddTunnel.EnabledChanged
-        Try
-            If btn_info.Enabled AndAlso Btn_AddTunnel.Enabled Then
-                Dim ThisProject = Config.Projects(Config.ActiveProject)
-                Dim ThisTunnel = ThisProject.Tunnels(ThisProject.Tunnels.Count - 1)
+    Private Sub Btn_Tunnel_EnabledChanged(sender As Object, e As EventArgs) Handles Btn_Tunnel.EnabledChanged
+        'Try
+        '    If btn_info.Enabled AndAlso Btn_AddTunnel.Enabled Then
+        '        Dim ThisProject = Config.Projects(Config.ActiveProject)
+        '        Dim ThisTunnel = ThisProject.Tunnels(ThisProject.Tunnels.Count - 1)
 
-                Btn_Points.Enabled = (ThisTunnel.Rings.Count > 0)
-            End If
+        '        Btn_Points.Enabled = (ThisTunnel.Rings.Count > 0)
+        '    End If
 
-        Catch ex As Exception
-            Btn_Points.Enabled = False
-            Btn_Export.Enabled = False
-            Btn_Rings.Enabled = False
-            Btn_Vectors.Enabled = False
-        End Try
-    End Sub
+        'Catch ex As Exception
+        '    Btn_Points.Enabled = False
+        '    Btn_Export.Enabled = False
+        '    Btn_Rings.Enabled = False
+        '    Btn_Calculations.Enabled = False
+        'End Try
 
-    Private Sub Btn_Vectors_EnabledChanged(sender As Object, e As EventArgs) Handles Btn_Vectors.EnabledChanged
         Try
             Dim ThisProject = Config.Projects(Config.ActiveProject)
+            Btn_Tunnel.Enabled = IsNumeric(ThisProject.ActiveTunnelID)
 
-            Btn_Vectors.Enabled = ThisProject IsNot Nothing AndAlso
-                                  ThisProject.Tunnels IsNot Nothing AndAlso
-                                  ThisProject.Tunnels.Any() AndAlso
-                                  ThisProject.Tunnels.All(Function(t) t.Rings IsNot Nothing AndAlso
-                                                                      t.Rings.Any() AndAlso
-                                                                      t.Rings.All(Function(r) r.Prisms IsNot Nothing AndAlso
-                                                                                              r.Prisms.Any() AndAlso
-                                                                                              r.Prisms.All(Function(p) p.Assigned)))
+            'ThisProject IsNot Nothing AndAlso
+            '                     ThisProject.Tunnels IsNot Nothing AndAlso
+            '                     ThisProject.Tunnels.Any() AndAlso
+            '                     ThisProject.Tunnels.All(Function(t) t.Rings IsNot Nothing AndAlso
+            '                                                         t.Rings.Any() AndAlso
+            '                                                         t.Rings.All(Function(r) r.Prisms IsNot Nothing AndAlso
+            '                                                                                 r.Prisms.Any() AndAlso
+            '                                                                                 r.Prisms.All(Function(p) p.Assigned)))
+            If Not Me.Btn_Project.Enabled Then Throw New Exception("Project not enabled")
+        Catch ex As Exception
+            RemoveHandler Btn_Tunnel.EnabledChanged, AddressOf Btn_Tunnel_EnabledChanged
+            Btn_Tunnel.Enabled = False
+            AddHandler Btn_Tunnel.EnabledChanged, AddressOf Btn_Tunnel_EnabledChanged
+            Btn_Calculations.Enabled = False
+        End Try
+    End Sub
+
+    Private Sub Btn_Calculations_EnabledChanged(sender As Object, e As EventArgs) Handles Btn_Calculations.EnabledChanged
+        Try
+
+            Dim ThisProject = Config.Projects(Config.ActiveProject)
+
+
+            Dim allPrisms = ThisProject?.Tunnels?.Where(Function(t) t IsNot Nothing AndAlso t.Rings IsNot Nothing).SelectMany(Function(t) t.Rings).
+                                                  Where(Function(r) r IsNot Nothing AndAlso r.Prisms IsNot Nothing).SelectMany(Function(r) r.Prisms).
+                                                  Where(Function(p) p IsNot Nothing)
+            Btn_Calculations.Enabled = allPrisms?.Any() AndAlso allPrisms.All(Function(p) p.Assigned)
+
+
+            '        Btn_Calculations.Enabled =
+            'ThisProject?.Tunnels?.
+            '    Where(Function(t) t.Rings IsNot Nothing).
+            '    SelectMany(Function(t) t.Rings).
+            '    Where(Function(r) r.Prisms IsNot Nothing).
+            '    SelectMany(Function(r) r.Prisms).
+            '    Any() AndAlso
+            'ThisProject.Tunnels.
+            '    Where(Function(t) t.Rings IsNot Nothing).
+            '    SelectMany(Function(t) t.Rings).
+            '    Where(Function(r) r.Prisms IsNot Nothing).
+            '    SelectMany(Function(r) r.Prisms).
+            '    All(Function(p) p IsNot Nothing AndAlso p.Assigned)
+
+
             If Not Me.Btn_Project.Enabled Then Throw New Exception("Project not enabled")
 
         Catch ex As Exception
-            RemoveHandler Btn_Vectors.EnabledChanged, AddressOf Btn_Vectors_EnabledChanged
-            Btn_Vectors.Enabled = False
-            AddHandler Btn_Vectors.EnabledChanged, AddressOf Btn_Vectors_EnabledChanged
+            RemoveHandler Btn_Calculations.EnabledChanged, AddressOf Btn_Calculations_EnabledChanged
+            Btn_Calculations.Enabled = False
+            AddHandler Btn_Calculations.EnabledChanged, AddressOf Btn_Calculations_EnabledChanged
         End Try
     End Sub
 End Class

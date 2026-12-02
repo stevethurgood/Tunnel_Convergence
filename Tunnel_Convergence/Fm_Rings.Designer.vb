@@ -145,7 +145,7 @@ Partial Class Fm_Rings
         '
         'tb_NewRingName
         '
-        Me.tb_NewRingName.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.tb_NewRingName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.tb_NewRingName.Location = New System.Drawing.Point(333, 11)
         Me.tb_NewRingName.MinimumSize = New System.Drawing.Size(0, 27)
         Me.tb_NewRingName.Name = "tb_NewRingName"

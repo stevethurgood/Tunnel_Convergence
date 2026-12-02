@@ -47,8 +47,16 @@ Partial Class Fm_Points
         Me.TB_Name6 = New System.Windows.Forms.TextBox()
         Me.TB_Name7 = New System.Windows.Forms.TextBox()
         Me.TB_Name8 = New System.Windows.Forms.TextBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.PB_TunnelArray = New System.Windows.Forms.PictureBox()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Label7 = New System.Windows.Forms.Label()
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PB_TunnelArray, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Lbx_Points
@@ -57,9 +65,10 @@ Partial Class Fm_Points
         Me.Lbx_Points.FormattingEnabled = True
         Me.Lbx_Points.HorizontalScrollbar = True
         Me.Lbx_Points.ItemHeight = 19
-        Me.Lbx_Points.Location = New System.Drawing.Point(127, 224)
+        Me.Lbx_Points.Location = New System.Drawing.Point(152, 224)
         Me.Lbx_Points.Name = "Lbx_Points"
         Me.Lbx_Points.Size = New System.Drawing.Size(190, 306)
+        Me.Lbx_Points.Sorted = True
         Me.Lbx_Points.TabIndex = 41
         '
         'Label11
@@ -117,7 +126,7 @@ Partial Class Fm_Points
         'tb_AllPointsFilter
         '
         Me.tb_AllPointsFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.tb_AllPointsFilter.Location = New System.Drawing.Point(127, 191)
+        Me.tb_AllPointsFilter.Location = New System.Drawing.Point(152, 191)
         Me.tb_AllPointsFilter.Name = "tb_AllPointsFilter"
         Me.tb_AllPointsFilter.Size = New System.Drawing.Size(190, 27)
         Me.tb_AllPointsFilter.TabIndex = 84
@@ -125,7 +134,7 @@ Partial Class Fm_Points
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(23, 194)
+        Me.Label4.Location = New System.Drawing.Point(62, 193)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(84, 19)
         Me.Label4.TabIndex = 86
@@ -134,7 +143,7 @@ Partial Class Fm_Points
         'LL_Clear
         '
         Me.LL_Clear.AutoSize = True
-        Me.LL_Clear.Location = New System.Drawing.Point(274, 169)
+        Me.LL_Clear.Location = New System.Drawing.Point(299, 169)
         Me.LL_Clear.Name = "LL_Clear"
         Me.LL_Clear.Size = New System.Drawing.Size(43, 19)
         Me.LL_Clear.TabIndex = 88
@@ -333,6 +342,25 @@ Partial Class Fm_Points
         Me.TB_Name8.Size = New System.Drawing.Size(163, 20)
         Me.TB_Name8.TabIndex = 90
         '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Location = New System.Drawing.Point(71, 394)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(34, 19)
+        Me.Label1.TabIndex = 91
+        Me.Label1.Text = "Add"
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.Image = Global.Tunnel_Convergence.My.Resources.Resources.right_click
+        Me.PictureBox1.Location = New System.Drawing.Point(33, 425)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(32, 32)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize
+        Me.PictureBox1.TabIndex = 92
+        Me.PictureBox1.TabStop = False
+        '
         'PB_TunnelArray
         '
         Me.PB_TunnelArray.BackColor = System.Drawing.SystemColors.Control
@@ -344,13 +372,59 @@ Partial Class Fm_Points
         Me.PB_TunnelArray.TabIndex = 38
         Me.PB_TunnelArray.TabStop = False
         '
+        'PictureBox2
+        '
+        Me.PictureBox2.Image = Global.Tunnel_Convergence.My.Resources.Resources.left_click
+        Me.PictureBox2.Location = New System.Drawing.Point(29, 387)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(32, 32)
+        Me.PictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize
+        Me.PictureBox2.TabIndex = 92
+        Me.PictureBox2.TabStop = False
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Location = New System.Drawing.Point(71, 433)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(61, 19)
+        Me.Label5.TabIndex = 91
+        Me.Label5.Text = "Remove"
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Location = New System.Drawing.Point(22, 327)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(124, 38)
+        Me.Label6.TabIndex = 93
+        Me.Label6.Text = "1. Select point" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "2. Assign poistion"
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Label7.Font = New System.Drawing.Font("Calibri", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.ForeColor = System.Drawing.SystemColors.ControlText
+        Me.Label7.Location = New System.Drawing.Point(18, 302)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(47, 19)
+        Me.Label7.TabIndex = 94
+        Me.Label7.Text = "Note:"
+        '
         'Fm_Points
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 19.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(600, 550)
+        Me.Controls.Add(Me.Label7)
+        Me.Controls.Add(Me.Label6)
+        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.TB_Name8)
+        Me.Controls.Add(Me.PictureBox2)
         Me.Controls.Add(Me.TB_Name4)
+        Me.Controls.Add(Me.Label5)
         Me.Controls.Add(Me.TB_Name7)
         Me.Controls.Add(Me.TB_Name6)
         Me.Controls.Add(Me.TB_Name3)
@@ -379,7 +453,9 @@ Partial Class Fm_Points
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "Fm_Points"
+        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PB_TunnelArray, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -410,4 +486,10 @@ Partial Class Fm_Points
     Friend WithEvents TB_Name6 As TextBox
     Friend WithEvents TB_Name7 As TextBox
     Friend WithEvents TB_Name8 As TextBox
+    Friend WithEvents Label1 As Label
+    Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents Label5 As Label
+    Friend WithEvents Label6 As Label
+    Friend WithEvents Label7 As Label
 End Class

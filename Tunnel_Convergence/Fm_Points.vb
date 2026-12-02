@@ -37,7 +37,7 @@
 
         If cbx_TunnelName.SelectedIndex < 0 Then Exit Sub
         cbx_RingName.DataSource = Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings
-        cbx_RingName.DisplayMember = "Name"
+        cbx_RingName.DisplayMember = "RingName"
         Project.ActiveTunnelID = cbx_TunnelName.SelectedIndex
     End Sub
 
@@ -90,16 +90,15 @@
                 Dim result = FitCircle3D(ring.Prisms.Where(Function(p) p.Point_ID <> 0).ToList())
 
                 ' Example: store results
-                ring.ComputedCenter = result.Center
-                ring.ComputedRadius = result.Radius
+                Ring.RingCentre.Coordinate = result.Center
+                Ring.ComputedRadius = result.Radius
                 Ring.ComputedStdDev = result.StdDev
 
-                Ring.Point = New Prism With {.Name = Ring.Name & "_Centre",
-                                             .Coordinate = New Coordinate With {.Easting = result.Center.Easting,
-                                                                                .Northing = result.Center.Northing,
-                                                                                .Height = result.Center.Height
-                                                                               }
-                                             }
+                'Ring.Coordinate = New Coordinate With {.Easting = result.Center.Easting,
+                '    .Northing = result.Center.Northing,
+                '                                                                .Height = result.Center.Height
+                '                                                               }
+
             End If
         Next
 
@@ -214,9 +213,15 @@
 
 
     Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs) Handles tb_AllPointsFilter.TextChanged
+        Dim assignedIds = Project.Tunnels _
+    .SelectMany(Function(t) t.Rings) _
+    .SelectMany(Function(r) r.Prisms) _
+    .Where(Function(p) p IsNot Nothing AndAlso p.Point_ID.HasValue AndAlso p.Point_ID.Value <> 0) _
+    .Select(Function(p) p.Point_ID.Value) _
+    .ToHashSet()
 
-        Dim assignedIds = Project.Tunnels.SelectMany(Function(t) t.Rings).SelectMany(Function(r) r.Prisms) _
-                                         .Where(Function(p) p IsNot Nothing AndAlso p.Point_ID <> 0).Select(Function(p) p.Point_ID).ToHashSet()
+        'Dim assignedIds = Project.Tunnels.SelectMany(Function(t) t.Rings).SelectMany(Function(r) r.Prisms) _
+        '                                 .Where(Function(p) p IsNot Nothing AndAlso p.Point_ID <> 0).Select(Function(p) p.Point_ID).ToHashSet()
 
         Dim filterText As String = tb_AllPointsFilter.Text
 
@@ -239,8 +244,8 @@
 
         Dim btn = CType(sender, Button)
         Dim index As Integer = CInt(btn.Tag)
-
-        Dim ring = Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings(cbx_RingName.SelectedIndex)
+        Dim Tunnel = Project.Tunnels(Project.ActiveTunnelID)
+        Dim Ring = Tunnel.Rings(cbx_RingName.SelectedIndex)
 
         Select Case e.Button 'Assign
             Case MouseButtons.Left
@@ -248,7 +253,13 @@
                 Dim newPrism As Prism = CType(Lbx_Points.SelectedItem, Prism)
                 ' Unassign old prism
                 If ring.Prisms.Count > index AndAlso ring.Prisms(index) IsNot Nothing Then
-                    Dim old = Project.Prisms.FirstOrDefault(Function(p) p.Point_ID = ring.Prisms(index).Point_ID)
+                    Dim old As Prism
+
+                    Try
+                        old = Project.Prisms.FirstOrDefault(Function(p) p.Point_ID = ring.Prisms(index).Point_ID)
+                    Catch ex As Exception
+
+                    End Try
                     If old IsNot Nothing Then old.Assigned = False
                 End If
 
@@ -263,9 +274,19 @@
 
                 ' ✅ Set button red
                 btn.BackColor = Color.Green
-                Fm_main.Btn_Vectors.Enabled = True
-                ring.RecalculateIfComplete()
 
+                Ring.RecalculateIfComplete()
+                If Tunnel.Rings.Count > 1 AndAlso Tunnel.Rings(0).Coordinate IsNot Nothing AndAlso Ring.Coordinate IsNot Nothing Then
+                    If Tunnel.ActiveRingID = 0 Then
+                        Ring.Chainage = Tunnel.ChainageStart
+                    Else
+                        If Tunnel.directionPositive Then
+                            Ring.Chainage = Tunnel.Rings(Tunnel.ActiveRingID - 1).Chainage + Vector3D(Tunnel.Rings(Tunnel.ActiveRingID - 1).Coordinate, Ring.Coordinate)
+                        Else
+                            Ring.Chainage = Tunnel.Rings(Tunnel.ActiveRingID - 1).Chainage - Vector3D(Tunnel.Rings(Tunnel.ActiveRingID - 1).Coordinate, Ring.Coordinate)
+                        End If
+                    End If
+                End If
 
             Case MouseButtons.Right 'remove
                 If ring.Prisms.Count > index AndAlso ring.Prisms(index) IsNot Nothing Then
@@ -275,10 +296,9 @@
 
                     ' Remove or clear the slot
                     ring.Prisms(index) = Nothing
-
                     ' ✅ Set button red
                     btn.BackColor = Color.Black
-
+                    Ring.RecalculateIfComplete()
                 End If
         End Select
         Me.Refresh()
@@ -289,6 +309,19 @@
         RefreshRingDisplay()
 
     End Sub
+    Public Function Vector3D(StartPoint As Coordinate, EndPoint As Coordinate) As Double
+        Dim dE As Double
+        Dim dN As Double
+        Dim dH As Double
+
+        dE = EndPoint.Easting - StartPoint.Easting
+        dN = EndPoint.Northing - StartPoint.Northing
+        dH = EndPoint.Height - StartPoint.Height
+
+        Vector3D = PythagAB(PythagAB(dE, dN), dH)
+        Return Vector3D
+
+    End Function
 
     Private Sub Lbx_Points_SelectedIndexChanged(sender As Object, e As EventArgs) Handles Lbx_Points.SelectedIndexChanged
         If cbx_TunnelName.SelectedIndex = -1 OrElse cbx_RingName.SelectedIndex = -1 Then Exit Sub

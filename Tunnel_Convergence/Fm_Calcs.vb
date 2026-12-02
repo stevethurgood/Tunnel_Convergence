@@ -1,13 +1,26 @@
-﻿Public Class Fm_Calcs
+﻿Imports System.ComponentModel
+
+Public Class Fm_Calcs
     Public Property SQLquery As String
 
     Public Project As ProjectData = Fm_main.Config.Projects(Fm_main.Config.ActiveProject)
+    Public Tunnel As Tunnel = Project.Tunnels(Project.ActiveTunnelID)
+    Public Rings As BindingList(Of Ring) = Tunnel.Rings
+    Public Ring As Ring = Rings(Tunnel.ActiveRingID)
+    Private _isLoaded As Boolean = False
+    Private _lastSelectedIndex As Integer = -1
 
     Private Sub Fm_Calcs_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        _isLoaded = False
         ' Tunnels
         cbx_TunnelName.DataSource = Project.Tunnels
         cbx_TunnelName.DisplayMember = "Name"
         cbx_TunnelName.Enabled = (Project.Tunnels.Count >= 2)
+
+        'LB_PointList.DataSource = Project.Prisms
+        'LB_PointList.DisplayMember = "Name"
+        'LB_PointList.ValueMember = "Point_ID"
+        _isLoaded = True
     End Sub
 
     Private Sub cbx_TunnelName_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cbx_TunnelName.SelectedIndexChanged
@@ -23,13 +36,12 @@
             Exit Sub
         End If
 
-        Dim rings = Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings
 
         cbx_RingName.DataSource = Nothing   ' ✅ important (same fix as before)
-        cbx_RingName.DataSource = rings
-        cbx_RingName.DisplayMember = "Name"
+        cbx_RingName.DataSource = Rings
+        cbx_RingName.DisplayMember = "RingName"
 
-        cbx_RingName.Enabled = (rings.Count >= 2)
+        cbx_RingName.Enabled = (Rings.Count >= 2)
 
     End Sub
     Private isUpdatingUI As Boolean = False
@@ -37,50 +49,26 @@
     Private Sub cbx_RingName_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cbx_RingName.SelectedIndexChanged
 
         If cbx_TunnelName.SelectedIndex < 0 OrElse cbx_RingName.SelectedIndex < 0 Then Exit Sub
-        Project.Tunnels(Project.ActiveTunnelID).ActiveRingID = cbx_RingName.SelectedIndex
-        Dim Tunnel = Project.Tunnels(Project.ActiveTunnelID)
-        Dim Ring = Tunnel.Rings(Tunnel.ActiveRingID)
+        Tunnel.ActiveRingID = cbx_RingName.SelectedIndex
 
         ' ✅ Prevent event loop
         isUpdatingUI = True
-        RB_Computed.Checked = True
+        RB_Computed.Checked = Ring.IsComputed
         RB_Computed_CheckedChanged(sender, e)
+        'RB_CreateNew.Checked = Ring.CreateNew
+
+
         isUpdatingUI = False
         'check if centre point exisits in geomos points list
 
-        Dim CentreName As String = Ring.Name & "_Center"
-        Dim Existing = Project.Prisms.FirstOrDefault(Function(p) p.Name = CentreName)
+        Dim Existing = Project.Prisms.FirstOrDefault(Function(p) p.Name = Ring.RingName)
 
-        If Existing IsNot Nothing Then Ring.Point.Point_ID = Existing.Point_ID
-
-        'create new point in GMM, but only if GMM project is not active, otherwise write XYZ for import
-        'Ask, do you want to create points automaticallly (if so GeoMoS Monitor must be stopped) YES,
-        'or write them to file and import to manually later NO
-        'If IsGeoMoSactive(Project.GeoMoS_Project) Then
-        '    Dim result As DialogResult = MessageBox.Show("Stop GeoMoS Monitor!!!", "Unable to complete", MessageBoxButtons.RetryCancel, MessageBoxIcon.Exclamation)
-        '    Select Case result
-        '        Case DialogResult.Retry
-        '            Dim NewPrism As New Prism()
-
-        '            ' Assign values
-        '            NewPrism.Name = CentreName
-        '            NewPrism.Coordinate = Ring.Coordinate
-
-        '            ' Create / get Point_ID (assuming your function returns it)
-        '            AddAmmend_Point(CentreName, Ring.Coordinate, NewPrism.Point_ID)
-        '            Existing.Point_ID = NewPrism.Point_ID
-
-        '        Case DialogResult.Cancel
-        '            Exit Sub
-        '    End Select
-        'Else
-
-        '    Return
-        'End If
-
-
-
-        TB_CentreName.Text = cbx_RingName.SelectedItem.Name & "_Centre"
+        If Existing IsNot Nothing Then
+            Ring.RingCentre.Point_ID = Existing.Point_ID
+            PB_Found.Image = My.Resources.Resources._TRUE
+        Else
+            PB_Found.Image = My.Resources.Resources._FALSE
+        End If
     End Sub
     Function IsGeoMoSactive(ProjectName As String) As Boolean
         SQLquery = "SELECT " & vbCrLf _
@@ -96,8 +84,7 @@
 
     Private Sub RB_Defined_CheckedChanged(sender As Object, e As EventArgs) Handles RB_Defined.CheckedChanged
         GB_Coordinate.Enabled = RB_Defined.Checked
-        GB_StdDev.Enabled = RB_Defined.Checked
-
+        If RB_Defined.Checked Then TB_Radius.Text = "0.000"
     End Sub
     Public Sub OnDisplayed()
         Dim TunnelID = Project.ActiveTunnelID
@@ -223,53 +210,66 @@
 
     Private Sub RB_Computed_CheckedChanged(sender As Object, e As EventArgs) Handles RB_Computed.CheckedChanged
 
-        Dim ring = Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings(cbx_RingName.SelectedIndex)
-        ring.IsComputed = RB_Computed.Checked
-        If RB_Computed.Checked Then
+        'Ring.IsComputed = RB_Computed.Checked
+        'If RB_Computed.Checked Then
 
-            Dim result = FitCircle3D(ring.Prisms.Where(Function(p) p.Point_ID <> 0).ToList())
+        ' At the call site
+        Dim result = FitCircle3D(DirectCast(Ring.Prisms, IEnumerable(Of Prism)).Where(Function(p) p.Point_ID <> 0).ToList())
 
             ' Example: store results
-            ring.ComputedCenter = result.Center
-            ring.ComputedRadius = result.Radius
-            ring.ComputedStdDev = result.StdDev
-        End If
+            Ring.RingCentre.Coordinate = result.Center
+            Ring.ComputedRadius = result.Radius
+            Ring.ComputedStdDev = result.StdDev
+        'End If
 
-        If ring.Point Is Nothing Then ring.Point = New Prism()
+        'If ring.Point Is Nothing Then ring.Point = New Prism()
 
-        Dim radius As Double
-        Dim StdDev As Double
-
-        If ring.IsComputed Then
-            ring.Point.Coordinate = ring.ComputedCenter
-            radius = ring.ComputedRadius
-            StdDev = ring.ComputedStdDev
-        Else
-            ring.Point.Coordinate = ring.DefinedCenter
-            radius = ring.DefinedRadius
-            StdDev = 0
-        End If
-
-        NUD_East.Value = ring.Point.Coordinate.Easting
-        NUD_North.Value = ring.Point.Coordinate.Northing
-        NUD_Height.Value = ring.Point.Coordinate.Height
-        NUD_Radius.Value = radius
-        TB_Radius.Text = StdDev.ToString("F4")
+        NUD_East.Value = Ring.Coordinate.Easting
+        NUD_North.Value = Ring.Coordinate.Northing
+        NUD_Height.Value = Ring.Coordinate.Height
+        NUD_Radius.Value = Ring.ComputedRadius
+        TB_Radius.Text = Ring.ComputedStdDev.ToString("F3")
+        GB_Coordinate.Enabled = Not RB_Computed.Checked
     End Sub
 
     Private Sub NUD_East_ValueChanged(sender As Object, e As EventArgs) Handles NUD_East.ValueChanged
-        Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings(cbx_RingName.SelectedIndex).Point.Coordinate.Easting = NUD_East.Value
+        Ring.Coordinate.Easting = NUD_East.Value
     End Sub
 
     Private Sub NUD_North_ValueChanged(sender As Object, e As EventArgs) Handles NUD_North.ValueChanged
-        Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings(cbx_RingName.SelectedIndex).Point.Coordinate.Northing = NUD_North.Value
+        Ring.Coordinate.Northing = NUD_North.Value
     End Sub
 
     Private Sub NUD_Height_ValueChanged(sender As Object, e As EventArgs) Handles NUD_Height.ValueChanged
-        Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings(cbx_RingName.SelectedIndex).Point.Coordinate.Height = NUD_Height.Value
+        Ring.Coordinate.Height = NUD_Height.Value
     End Sub
 
     Private Sub NUD_Radius_ValueChanged(sender As Object, e As EventArgs) Handles NUD_Radius.ValueChanged
-        Project.Tunnels(cbx_TunnelName.SelectedIndex).Rings(cbx_RingName.SelectedIndex).DefinedRadius = NUD_Radius.Value
+        Ring.DefinedRadius = NUD_Radius.Value
+    End Sub
+    'Private Sub LB_PointList_SelectedIndexChanged(sender As Object, e As EventArgs)
+    '    If Not _isLoaded Then Exit Sub
+
+    '    If LB_PointList.SelectedIndex = _lastSelectedIndex Then Exit Sub
+    '    _lastSelectedIndex = LB_PointList.SelectedIndex
+    '    UpdateSelection()
+
+    'End Sub
+
+    'Private Sub UpdateSelection()
+    '    If LB_PointList.SelectedItem Is Nothing Then Exit Sub
+    '    Ring.Point_ID = CType(LB_PointList.SelectedItem, Prism).Point_ID
+    'End Sub
+
+    'Private Sub LB_PointList_MouseClick(sender As Object, e As MouseEventArgs)
+
+    '    If LB_PointList.SelectedIndex = _lastSelectedIndex Then Exit Sub
+    '    _lastSelectedIndex = LB_PointList.SelectedIndex
+
+    '    UpdateSelection()
+    'End Sub
+
+    Private Sub TB_CentroidText_TextChanged(sender As Object, e As EventArgs) Handles TB_CentroidText.TextChanged
+
     End Sub
 End Class

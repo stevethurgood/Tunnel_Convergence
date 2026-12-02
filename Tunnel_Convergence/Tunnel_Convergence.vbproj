@@ -270,12 +270,22 @@
     <None Include="Resources\ConnectionColour.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\AddGreen.png" />
+    <Content Include="GetBestFitCentre.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Resources\cancel.png" />
     <Content Include="Resources\CH_Negative.png" />
     <Content Include="Resources\CH_Positive.png" />
+    <None Include="Resources\CircleCalc1.png" />
+    <None Include="Resources\CircleCalc2.png" />
     <Content Include="Resources\ConvergenceArrays.png" />
     <Content Include="Resources\ConvergenceRings.png" />
     <None Include="Resources\DirectionArrow.png" />
+    <None Include="Resources\left-click.png" />
+    <None Include="Resources\right-click.png" />
+    <None Include="Resources\FALSE.png" />
+    <None Include="Resources\TRUE.png" />
     <Content Include="Tunnel Reporter.ico" />
     <None Include="Resources\Rings.png" />
     <None Include="Resources\Ring.png" />
